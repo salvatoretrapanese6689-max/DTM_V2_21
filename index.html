@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Drive Telemetry Master (DTM) — v2.21</title>
+<title>Drive Telemetry Master (DTM) — v2.26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -368,6 +368,108 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
 .editbanner{display:flex;justify-content:space-between;align-items:center;background:rgba(0,224,255,.08);
   border:1px solid var(--cyan-deep);border-radius:11px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:var(--cyan)}
 .editbanner a{color:var(--text);font-weight:700;cursor:pointer;white-space:nowrap;margin-left:10px}
+
+/* v2.22 — selettore percorsi e condizioni di guida compatte */
+.rpick-btn{width:100%;display:flex;align-items:center;gap:9px;background:#0b0e12;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#fff;font-family:var(--font-display);cursor:pointer;text-align:left;min-height:46px}
+.rpick-btn .rph{color:var(--muted);font-size:13px;flex:1}
+.rpick-btn .rcar{color:var(--muted);font-size:12px}
+.rdir{font-size:19px;font-weight:800;width:20px;text-align:center;line-height:1}
+.rk{font-weight:800;font-size:17px;line-height:1;white-space:nowrap}
+.rk small{font-size:10px;font-weight:600;margin-left:2px;opacity:.85}
+.rn{font-size:12.5px;color:#dfe5ec;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rclr{color:var(--muted);padding:4px 6px;font-size:15px;line-height:1}
+.rpick-panel{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#0b0e12;overflow-x:hidden;overflow-y:auto;max-height:46vh;-webkit-overflow-scrolling:touch}
+.rgh{display:flex;align-items:center;gap:7px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-family:var(--font-display)}
+.rrow{display:flex;align-items:center;gap:10px;width:100%;border:0;border-left:4px solid transparent;border-top:1px solid rgba(255,255,255,.05);background:transparent;padding:9px 12px;color:#fff;text-align:left;cursor:pointer;font-family:var(--font-display);border-radius:0}
+.rrow.sel{background:rgba(255,255,255,.07)}
+.rrow .rped{font-size:10px;color:var(--muted);white-space:nowrap}
+.rrow.none{color:var(--muted);font-size:12px;border-left-color:transparent}
+
+/* v2.23 — condizioni di guida a riquadri colorati */
+.cond{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.cond .drvbox{display:flex;align-items:center;gap:9px;border:1.5px solid var(--cc);background:var(--cbg);border-radius:13px;padding:7px 9px;min-width:0;min-height:50px}
+.cond .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cond .ci{width:24px;height:24px;flex:none;color:var(--cc)}
+.cond .ci.fan{width:32px}
+.cond .c-meteo{--cc:#4db3ff;--cbg:rgba(77,179,255,.08)}
+.cond .c-ac{--cc:var(--cyan);--cbg:rgba(0,224,255,.07)}
+.cond .c-traffic{--cc:var(--red);--cbg:rgba(255,36,54,.07)}
+.cond .c-mode{--cc:#a78bfa;--cbg:rgba(167,139,250,.08)}
+.cond .segtipo{margin:0;flex:1}
+.cond .segtipo button{padding:8px 6px;display:flex;align-items:center;justify-content:center;border-color:rgba(77,179,255,.35)}
+.cond .segtipo button.on{border-color:#4db3ff;background:rgba(77,179,255,.24)}
+.cond .dots{margin-top:0;flex:1}
+.cond .dots .dot{flex:1;width:auto;height:32px;border-color:rgba(255,255,255,.14)}
+.cond .c-ac .dot.active{background:var(--cyan);border-color:var(--cyan);color:#05161b}
+.cond .dna{flex:1;margin-top:0;gap:6px}
+.cond .dnabtn{padding:9px 4px;font-size:11px}
+.tbtn{display:block;margin:0;text-transform:none;letter-spacing:0;font-size:12px;font-weight:700;cursor:pointer;min-width:0}
+.tbtn input{position:absolute;opacity:0;width:0;height:0;padding:0;border:0;pointer-events:none}
+.tbtn .tb{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--green);background:rgba(255,255,255,.03);color:var(--green);border-radius:13px;min-height:50px;height:100%;padding:7px 9px;font-family:var(--font-display)}
+.tbtn .tb svg{width:24px;height:24px;flex:none}
+.tbtn input:checked + .tb{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#fff}
+
+/* v2.24 — dashboard orientata ai viaggi */
+.dashsum{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px 12px;margin-bottom:12px}
+.dashsum .ds-p{font-size:11px;color:var(--muted)}
+.dashsum .ds-f{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.dashsum .ds-f b{color:#fff;font-family:var(--font-display);font-size:14px;margin-left:3px}
+.kpi .dl{font-size:10px;font-weight:700;margin-top:4px;min-height:12px;color:var(--muted)}
+.kpi .dl.bad{color:var(--red)}
+.kpi .dl.good{color:var(--green)}
+.artable{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.artable>div{padding:9px 10px;border-top:1px solid rgba(255,255,255,.06);font-size:12.5px;display:flex;align-items:center}
+.artable>div:nth-child(-n+3){border-top:0}
+.artable .ah{font-family:var(--font-display);font-weight:800;font-size:11.5px;letter-spacing:.6px;justify-content:center}
+.artable .al{color:var(--muted);font-size:11.5px}
+.artable .av{justify-content:center;font-family:var(--font-display);font-weight:700}
+.artable .av.best{color:var(--green)}
+.artable .a-and{background:rgba(0,224,255,.05)}
+.artable .a-rit{background:rgba(255,176,32,.06)}
+.arnote{font-size:11.5px;color:var(--muted);margin:8px 2px 0;line-height:1.45}
+.arnote b{color:#fff}
+
+/* v2.25 — fattori di consumo e percorsi */
+.fnote{font-size:11.5px;color:var(--muted);line-height:1.5;margin:0 2px 10px}
+.fnote b{color:#fff}
+.fcard{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:14px;padding:10px 11px;margin-bottom:9px}
+.fh{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--cc);margin-bottom:5px;font-family:var(--font-display)}
+.fr{display:grid;grid-template-columns:92px 1fr 34px 46px;align-items:center;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.05)}
+.fr:first-of-type{border-top:0}
+.fl{font-size:12px;color:#e6ebf1}
+.fl small{display:block;font-size:10px;color:var(--muted)}
+.dv{position:relative;height:10px;background:rgba(255,255,255,.06);border-radius:5px}
+.dv:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.4)}
+.dv i{position:absolute;top:0;bottom:0;border-radius:5px}
+.dv i.up{left:50%;background:var(--red)}
+.dv i.dn{right:50%;background:var(--green)}
+.fv{font-family:var(--font-display);font-weight:700;font-size:13px;text-align:right}
+.fd{font-size:11px;font-weight:800;text-align:right;color:var(--muted)}
+.fd.bad{color:var(--red)}
+.fd.good{color:var(--green)}
+.fnone{font-size:11.5px;color:var(--muted);padding:4px 0}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:12px;padding:9px 11px;margin-bottom:7px}
+.prow .pn b{font-size:13px;display:block;line-height:1.25}
+.prow .pn small,.prow .pd{font-size:10.5px;color:var(--muted)}
+.prow .pc{text-align:right;font-family:var(--font-display);white-space:nowrap}
+.prow .pc b{font-size:16px}
+.prow .pc small{font-size:10px;color:var(--muted);margin-left:2px}
+.prow .pc em{font-style:normal;font-size:11px;font-weight:800;margin-left:6px;color:var(--muted)}
+.prow .pc em.bad{color:var(--red)}
+.prow .pc em.good{color:var(--green)}
+.prow .pd{text-align:right}
+.anom{background:rgba(255,36,54,.06);border:1px solid rgba(255,36,54,.35);border-radius:12px;padding:9px 11px;margin-bottom:7px;font-size:12px;line-height:1.5}
+.anom b{color:#fff}
+.anom small{display:block;color:var(--muted);font-size:10.5px}
+.subh{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:12px 2px 7px;font-family:var(--font-display)}
+
+/* v2.26 — blocchi della dashboard attivabili con un tap */
+.togglesection.collapsed > :not(.sectionhead){display:none}
+.togglesection.collapsed .sectionhead .miniicon{display:none}
+.sectionhead.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.sectionhead.tap h3:after{content:'▾';margin-left:8px;color:var(--muted);font-size:11px}
+.togglesection.collapsed .sectionhead.tap h3:after{content:'▸'}
+.sectionhead.tap h3 + .switch,.sectionhead.tap h3 + .miniicon{margin-left:auto}
 </style>
 </head><body>
 <div class="app">
@@ -433,47 +535,19 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
   </div>
 
   <div id="dash-customize-panel" class="custompanel">
-    <div class="row"><div><div class="t">Panoramica generale</div><div class="d">Km, spesa, consumo, costo/km</div></div>
-      <label class="switch"><input type="checkbox" checked onchange="toggleModule('mod-panoramica-generale',this.checked)"><span class="track"></span></label></div>
     <div class="row"><div><div class="t">Panoramica viaggi</div><div class="d">Statistiche sui soli viaggi</div></div>
-      <label class="switch"><input type="checkbox" checked onchange="toggleModule('mod-panoramica-viaggi',this.checked)"><span class="track"></span></label></div>
-    <div class="row"><div><div class="t">Grafici</div><div class="d">Analisi visive rapide</div></div>
-      <label class="switch"><input type="checkbox" checked onchange="toggleModule('mod-grafici',this.checked)"><span class="track"></span></label></div>
+      <label class="switch"><input type="checkbox" checked data-mod="mod-panoramica-viaggi" onchange="toggleModule('mod-panoramica-viaggi',this.checked)"><span class="track"></span></label></div>
+    <div class="row"><div><div class="t">Andata e ritorno</div><div class="d">Confronto tra i due versi</div></div> <label class="switch"><input type="checkbox" checked data-mod="mod-andata-ritorno" onchange="toggleModule('mod-andata-ritorno',this.checked)"><span class="track"></span></label></div>
+ <div class="row"><div><div class="t">Cosa fa salire il consumo</div><div class="d">Meteo, traffico, A/C, temperatura…</div></div> <label class="switch"><input type="checkbox" checked data-mod="mod-fattori" onchange="toggleModule('mod-fattori',this.checked)"><span class="track"></span></label></div>
+ <div class="row"><div><div class="t">Percorsi</div><div class="d">Confronto e viaggi anomali</div></div> <label class="switch"><input type="checkbox" checked data-mod="mod-percorsi" onchange="toggleModule('mod-percorsi',this.checked)"><span class="track"></span></label></div>
+ <div class="row"><div><div class="t">Grafici</div><div class="d">Analisi visive rapide</div></div>
+      <label class="switch"><input type="checkbox" checked data-mod="mod-grafici" onchange="toggleModule('mod-grafici',this.checked)"><span class="track"></span></label></div>
   </div>
 
-  <div id="mod-panoramica-generale" class="togglesection on">
-    <div class="sectionhead"><h3>Panoramica generale</h3>
-      <a id="dash-period-label" style="cursor:default"></a>
-      <div class="miniicon" onclick="this.classList.toggle('on');document.getElementById('mp-generale').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-    </div>
-    <div class="metricpicker" id="mp-generale">
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-km')"><span class="dotc"></span>Km percorsi</div>
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-spesa')"><span class="dotc"></span>Spesa totale</div>
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-consumo')"><span class="dotc"></span>Consumo medio</div>
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-costokm')"><span class="dotc"></span>Costo medio/km</div>
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-km')"><span class="dotc"></span>Km tra rifornimenti</div>
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-bordo')"><span class="dotc"></span>Consumo bordo</div>
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-reale')"><span class="dotc"></span>Consumo reale stimato</div>
-      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-costokm')"><span class="dotc"></span>Carburante €/km</div>
-    </div>
-    <div class="kpigrid">
-      <div class="kpi c-red statchart on" id="kpi-g-km"><div class="v">0<small>km</small></div><div class="l">Km percorsi (periodo)</div></div>
-      <div class="kpi c-cyan statchart on" id="kpi-g-spesa"><div class="v">€ 0<small>,00</small></div><div class="l">Spesa totale periodo</div></div>
-      <div class="kpi c-amber statchart on" id="kpi-g-consumo"><div class="v">—<small>l/100</small></div><div class="l">Consumo medio</div></div>
-      <div class="kpi c-green statchart on" id="kpi-g-costokm"><div class="v">€ 0,00<small>/km</small></div><div class="l">Costo medio / km</div></div>
-      <div class="kpi c-red statchart on" id="kpi-g-rif-km"><div class="v">—<small>km</small></div><div class="l">Km tra rifornimenti</div></div>
-      <div class="kpi c-cyan statchart on" id="kpi-g-rif-bordo"><div class="v">—<small>l/100</small></div><div class="l">Consumo bordo (rifornimenti)</div></div>
-      <div class="kpi c-amber statchart on" id="kpi-g-rif-reale"><div class="v">—<small>l/100</small></div><div class="l">Consumo reale stimato</div></div>
-      <div class="kpi c-green statchart on" id="kpi-g-rif-costokm"><div class="v">—<small>/km</small></div><div class="l">Carburante €/km</div></div>
-      <div class="subnote" id="rif-note" style="grid-column:1/-1;display:none"></div>
-    </div>
-    <div class="subnote">💡 Rifornimenti e costi di manutenzione contano nel totale se la loro data ricade nel periodo selezionato. Attenzione: una spesa annuale (es. l'assicurazione) pesa per intero solo nel periodo in cui l'hai registrata — non è ancora ripartita su base giornaliera.</div>
-  </div>
-
-  <div id="mod-panoramica-viaggi" class="togglesection on">
-    <div class="sectionhead"><h3>Panoramica viaggi</h3>
-      <div class="miniicon" onclick="this.classList.toggle('on');document.getElementById('mp-viaggi').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-    </div>
+  <div class="dashsum"><div class="ds-p" id="dash-period-label2"></div><div class="ds-f"><span>Km<b id="dsum-km">—</b></span><span>Spesa<b id="dsum-spesa">—</b></span></div></div>
+ <div id="mod-panoramica-viaggi" class="togglesection on">
+    <div class="sectionhead tap" onclick="headTap(event,'mod-panoramica-viaggi')"><h3>Panoramica viaggi</h3>
+      <div class="miniicon" onclick="this.classList.toggle('on');document.getElementById('mp-viaggi').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><label class="switch"><input type="checkbox" checked data-mod="mod-panoramica-viaggi" onchange="toggleModule('mod-panoramica-viaggi',this.checked)"><span class="track"></span></label></div>
     <div class="metricpicker" id="mp-viaggi">
       <div class="chip on" onclick="toggleChip(this,'kpi-v-num')"><span class="dotc"></span>N° viaggi</div>
       <div class="chip on" onclick="toggleChip(this,'kpi-v-km')"><span class="dotc"></span>Km viaggi</div>
@@ -485,22 +559,33 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
       <div class="chip on" onclick="toggleChip(this,'kpi-v-totale')"><span class="dotc"></span>Benzina+pedaggi</div>
     </div>
     <div class="kpigrid">
-      <div class="kpi c-red statchart on" id="kpi-v-num"><div class="v">0</div><div class="l">Viaggi registrati</div></div>
-      <div class="kpi c-cyan statchart on" id="kpi-v-km"><div class="v">0<small>km</small></div><div class="l">Km totali viaggi</div></div>
-      <div class="kpi c-amber statchart on" id="kpi-v-consumo"><div class="v">—<small>l/100</small></div><div class="l">Consumo medio</div></div>
-      <div class="kpi c-green statchart on" id="kpi-v-vel"><div class="v">—<small>km/h</small></div><div class="l">Velocità media</div></div>
-      <div class="kpi c-red statchart on" id="kpi-v-costokm"><div class="v">€ 0,00<small>/km</small></div><div class="l">Costo medio / km</div></div>
-      <div class="kpi c-cyan statchart on" id="kpi-v-mediaviaggio"><div class="v">€ 0<small>,00</small></div><div class="l">Media / viaggio</div></div>
-      <div class="kpi c-amber statchart on" id="kpi-v-pedaggi"><div class="v">€ 0<small>,00</small></div><div class="l">Tot. pedaggi</div></div>
-      <div class="kpi c-green statchart on" id="kpi-v-totale"><div class="v">€ 0<small>,00</small></div><div class="l">Tot. benzina + pedaggi</div></div>
+      <div class="kpi c-red statchart on" id="kpi-v-num"><div class="v">0</div><div class="l">Viaggi registrati</div><div class="dl" id="dl-v-num"></div></div>
+      <div class="kpi c-cyan statchart on" id="kpi-v-km"><div class="v">0<small>km</small></div><div class="l">Km totali viaggi</div><div class="dl" id="dl-v-km"></div></div>
+      <div class="kpi c-amber statchart on" id="kpi-v-consumo"><div class="v">—<small>l/100</small></div><div class="l">Consumo medio</div><div class="dl" id="dl-v-consumo"></div></div>
+      <div class="kpi c-green statchart on" id="kpi-v-vel"><div class="v">—<small>km/h</small></div><div class="l">Velocità media</div><div class="dl" id="dl-v-vel"></div></div>
+      <div class="kpi c-red statchart on" id="kpi-v-costokm"><div class="v">€ 0,00<small>/km</small></div><div class="l">Costo medio / km</div><div class="dl" id="dl-v-costokm"></div></div>
+      <div class="kpi c-cyan statchart on" id="kpi-v-mediaviaggio"><div class="v">€ 0<small>,00</small></div><div class="l">Media / viaggio</div><div class="dl" id="dl-v-mediaviaggio"></div></div>
+      <div class="kpi c-amber statchart on" id="kpi-v-pedaggi"><div class="v">€ 0<small>,00</small></div><div class="l">Tot. pedaggi</div><div class="dl" id="dl-v-pedaggi"></div></div>
+      <div class="kpi c-green statchart on" id="kpi-v-totale"><div class="v">€ 0<small>,00</small></div><div class="l">Tot. benzina + pedaggi</div><div class="dl" id="dl-v-totale"></div></div>
     </div>
-  </div>
-
-  <div id="mod-grafici" class="togglesection on">
-    <div class="sectionhead"><h3>Grafici</h3>
+  <div class="subnote" id="v-prev-note"></div>
+ </div>
+ <div id="mod-andata-ritorno" class="togglesection on">
+  <div class="sectionhead tap" onclick="headTap(event,'mod-andata-ritorno')"><h3>Andata e ritorno</h3><label class="switch"><input type="checkbox" checked data-mod="mod-andata-ritorno" onchange="toggleModule('mod-andata-ritorno',this.checked)"><span class="track"></span></label></div>
+  <div id="ar-block"></div>
+ </div>
+<div id="mod-fattori" class="togglesection on">
+  <div class="sectionhead tap" onclick="headTap(event,'mod-fattori')"><h3>Cosa fa salire il consumo</h3><label class="switch"><input type="checkbox" checked data-mod="mod-fattori" onchange="toggleModule('mod-fattori',this.checked)"><span class="track"></span></label></div>
+  <div id="fat-block"></div>
+ </div>
+ <div id="mod-percorsi" class="togglesection on">
+  <div class="sectionhead tap" onclick="headTap(event,'mod-percorsi')"><h3>Percorsi</h3><label class="switch"><input type="checkbox" checked data-mod="mod-percorsi" onchange="toggleModule('mod-percorsi',this.checked)"><span class="track"></span></label></div>
+  <div id="perc-block"></div>
+ </div>
+ <div id="mod-grafici" class="togglesection on">
+    <div class="sectionhead tap" onclick="headTap(event,'mod-grafici')"><h3>Grafici</h3>
       <div class="miniicon" onclick="this.classList.toggle('on');document.getElementById('mp-grafici').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
-      <a onclick="goStats()">Tutte le statistiche →</a>
-    </div>
+      <a onclick="goStats()">Tutte le statistiche →</a><label class="switch"><input type="checkbox" checked data-mod="mod-grafici" onchange="toggleModule('mod-grafici',this.checked)"><span class="track"></span></label></div>
     <div class="metricpicker" id="mp-grafici">
       <div class="chip on" onclick="toggleChip(this,'gr-km')"><span class="dotc"></span>Km per mese</div>
       <div class="chip on" onclick="toggleChip(this,'gr-consumo')"><span class="dotc"></span>Consumo</div>
@@ -559,10 +644,8 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
       </div>
       <div class="hr"></div>
       <h2>Percorso</h2>
-      <label>Percorso salvato <span style="text-transform:none;font-weight:400;color:var(--muted)">(facoltativo)</span></label>
-      <select class="formsel" id="tripRouteSelect" onchange="applyRoute(this)">
-        <option value="" selected>— Nessuno / inserisci manualmente —</option>
-      </select>
+      <div id="route-picker"><button type="button" class="rpick-btn" id="rpick-btn" onclick="toggleRoutePicker()"></button><div class="rpick-panel" id="rpick-panel" style="display:none"></div></div>
+ <select class="formsel" id="tripRouteSelect" onchange="applyRoute(this)" style="display:none"><option value="" selected>— Nessuno / inserisci manualmente —</option></select>
       <label>Direzione</label>
       <div class="segtipo tri" id="tf-dir"><button class="on" data-v="" onclick="setTripDir('')">Nessuna</button><button data-v="andata" onclick="setTripDir('andata')">→ Andata</button><button data-v="ritorno" onclick="setTripDir('ritorno')">← Ritorno</button></div>
       <div class="formgrid">
@@ -575,37 +658,17 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
       <input class="readonly" id="tf-fuel-price" placeholder="inserisci manualmente" oninput="sanitizeDecimal(this)">
       <div class="hr"></div>
       <h2>Condizioni di guida</h2>
-      <div class="switchrow"><span class="lbl">Finestrini aperti</span><label class="switch"><input type="checkbox" id="tf-finestrini"><span class="track"></span></label></div>
-      <label>Aria condizionata</label>
-      <div class="dots" id="tf-ac-dots">
-        <div class="dot" onclick="pickTraffic(this)">1</div>
-        <div class="dot" onclick="pickTraffic(this)">2</div>
-        <div class="dot" onclick="pickTraffic(this)">3</div>
-      </div>
-      <div class="hint" style="margin-top:6px">1 = solo ventilatore, 3 = compressore al massimo — livelli più alti mettono più sotto sforzo il motore e aumentano leggermente il consumo. Lascia vuoto se non l'hai usata.</div>
-      <label>Meteo</label>
-      <div class="segtipo tri" id="tf-meteo" style="margin-bottom:4px">
-        <button data-v="sole" onclick="setMeteo('sole',true)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg> Sole</button>
-        <button data-v="pioggia" onclick="setMeteo('pioggia',true)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M7 15a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 0 6"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg> Pioggia</button>
-        <button data-v="neve" onclick="setMeteo('neve',true)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-3px"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg> Neve</button>
-      </div>
-      <div class="hint" style="margin-top:6px">Tocca di nuovo la condizione scelta per toglierla. Lascia vuoto se non vuoi indicarla.</div>
-      <label>Traffico</label>
-      <div class="dots" id="tf-traffic-dots">
-        <div class="dot" onclick="pickTraffic(this)">1</div>
-        <div class="dot" onclick="pickTraffic(this)">2</div>
-        <div class="dot" onclick="pickTraffic(this)">3</div>
-        <div class="dot" onclick="pickTraffic(this)">4</div>
-        <div class="dot" onclick="pickTraffic(this)">5</div>
-      </div>
-      <label>Modalità di guida <span class="tag" id="tf-fuel-mode-tag">precompilata dal profilo</span></label>
-      <div class="dna">
-        <div class="dnabtn sport" onclick="pickDna(this)">SPORT<small>reattiva</small></div>
-        <div class="dnabtn active standard" onclick="pickDna(this)">STANDARD<small>bilanciata</small></div>
-        <div class="dnabtn economy" onclick="pickDna(this)">ECONOMY<small>risparmio</small></div>
-      </div>
-      <div class="hint">Modificabile per questo viaggio: non cambia lo stile preferito salvato nel profilo guidatore.</div>
-      <div class="hr"></div>
+ <div class="cond">
+  <div class="drvbox c-meteo"><div class="segtipo tri" id="tf-meteo"><button type="button" data-v="sole" onclick="setMeteo('sole',true)" aria-label="Sole"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></button><button type="button" data-v="pioggia" onclick="setMeteo('pioggia',true)" aria-label="Pioggia"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.5-7.9A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 0 6"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/></svg></button><button type="button" data-v="neve" onclick="setMeteo('neve',true)" aria-label="Neve"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><path d="M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg></button></div></div>
+  <div class="cgrid">
+   <label class="tbtn c-win" aria-label="Finestrini aperti"><input type="checkbox" id="tf-finestrini"><span class="tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9l4-4h9a3 3 0 0 1 3 3v11z"/><path d="M9 5v6h11"/></svg>Finestrini</span></label>
+   <div class="drvbox c-ac"><svg class="ci fan" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(11 12)"><circle r="10.2"/><path d="M0 0C-1.6-3.2-1.2-7 1.4-8C4.6-8.8 6-5 4-2.6C3-1.3 1.5-.5 0 0Z"/><path d="M0 0C-1.6-3.2-1.2-7 1.4-8C4.6-8.8 6-5 4-2.6C3-1.3 1.5-.5 0 0Z" transform="rotate(120)"/><path d="M0 0C-1.6-3.2-1.2-7 1.4-8C4.6-8.8 6-5 4-2.6C3-1.3 1.5-.5 0 0Z" transform="rotate(240)"/><circle r="1.4" fill="currentColor" stroke="none"/></g><path d="M23 8h5a2 2 0 1 0-2-2"/><path d="M23 12.5h7.5"/><path d="M23 17h5a2 2 0 1 1-2 2"/></svg><div class="dots" id="tf-ac-dots"><div class="dot" onclick="pickTraffic(this)">1</div><div class="dot" onclick="pickTraffic(this)">2</div><div class="dot" onclick="pickTraffic(this)">3</div></div></div>
+  </div>
+  <div class="drvbox c-traffic"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17v-4l2-5h14l2 5v4z"/><path d="M3 13h18"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/><path d="M5 17v2M19 17v2"/></svg><div class="dots wide" id="tf-traffic-dots"><div class="dot" onclick="pickTraffic(this)">1</div><div class="dot" onclick="pickTraffic(this)">2</div><div class="dot" onclick="pickTraffic(this)">3</div><div class="dot" onclick="pickTraffic(this)">4</div><div class="dot" onclick="pickTraffic(this)">5</div></div></div>
+  <div class="drvbox c-mode"><div class="dna"><div class="dnabtn sport" onclick="pickDna(this)">SPORT</div><div class="dnabtn active standard" onclick="pickDna(this)">STANDARD</div><div class="dnabtn economy" onclick="pickDna(this)">ECONOMY</div></div></div>
+  <span class="tag" id="tf-fuel-mode-tag" style="display:none"></span>
+ </div>
+ <div class="hr"></div>
       <h2>Autolettura contachilometri <span style="text-transform:none;font-weight:400;color:var(--muted)">(facoltativa)</span></h2>
       <input type="text" inputmode="numeric" id="tf-autolettura" placeholder="es. 128450" oninput="sanitizeDecimal(this)">
       <div class="hr"></div>
@@ -924,6 +987,35 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
   <div class="pagetitle"><div class="bar"></div><h1>Statistiche</h1></div>
 
   <div class="tfp" data-scope="stats"></div>
+ <div id="mod-panoramica-generale" class="togglesection on">
+    <div class="sectionhead"><h3>Panoramica generale</h3>
+      <a id="dash-period-label" style="cursor:default"></a>
+      <div class="miniicon" onclick="this.classList.toggle('on');document.getElementById('mp-generale').classList.toggle('open')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+    </div>
+    <div class="metricpicker" id="mp-generale">
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-km')"><span class="dotc"></span>Km percorsi</div>
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-spesa')"><span class="dotc"></span>Spesa totale</div>
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-consumo')"><span class="dotc"></span>Consumo medio</div>
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-costokm')"><span class="dotc"></span>Costo medio/km</div>
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-km')"><span class="dotc"></span>Km tra rifornimenti</div>
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-bordo')"><span class="dotc"></span>Consumo bordo</div>
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-reale')"><span class="dotc"></span>Consumo reale stimato</div>
+      <div class="chip on" onclick="toggleChip(this,'kpi-g-rif-costokm')"><span class="dotc"></span>Carburante €/km</div>
+    </div>
+    <div class="kpigrid">
+      <div class="kpi c-red statchart on" id="kpi-g-km"><div class="v">0<small>km</small></div><div class="l">Km percorsi (periodo)</div></div>
+      <div class="kpi c-cyan statchart on" id="kpi-g-spesa"><div class="v">€ 0<small>,00</small></div><div class="l">Spesa totale periodo</div></div>
+      <div class="kpi c-amber statchart on" id="kpi-g-consumo"><div class="v">—<small>l/100</small></div><div class="l">Consumo medio</div></div>
+      <div class="kpi c-green statchart on" id="kpi-g-costokm"><div class="v">€ 0,00<small>/km</small></div><div class="l">Costo medio / km</div></div>
+      <div class="kpi c-red statchart on" id="kpi-g-rif-km"><div class="v">—<small>km</small></div><div class="l">Km tra rifornimenti</div></div>
+      <div class="kpi c-cyan statchart on" id="kpi-g-rif-bordo"><div class="v">—<small>l/100</small></div><div class="l">Consumo bordo (rifornimenti)</div></div>
+      <div class="kpi c-amber statchart on" id="kpi-g-rif-reale"><div class="v">—<small>l/100</small></div><div class="l">Consumo reale stimato</div></div>
+      <div class="kpi c-green statchart on" id="kpi-g-rif-costokm"><div class="v">—<small>/km</small></div><div class="l">Carburante €/km</div></div>
+      <div class="subnote" id="rif-note" style="grid-column:1/-1;display:none"></div>
+    </div>
+    <div class="subnote">💡 Rifornimenti e costi di manutenzione contano nel totale se la loro data ricade nel periodo selezionato. Attenzione: una spesa annuale (es. l'assicurazione) pesa per intero solo nel periodo in cui l'hai registrata — non è ancora ripartita su base giornaliera.</div>
+  </div>
+ 
 
   <div class="sectionhead"><h3>Scegli i grafici da visualizzare</h3></div>
   <div class="chippicker">
@@ -1018,7 +1110,7 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
     <div class="settingsrow" style="cursor:default"><span class="l">Preavviso scadenze (giorni)</span><input type="number" id="mw-days" min="0" max="365" inputmode="numeric" style="width:90px" onchange="setMaintWarn('days',this.value)"></div>
     <div class="settingsrow" style="cursor:default"><span class="l">Preavviso scadenze (km)</span><input type="number" id="mw-km" min="0" max="50000" step="100" inputmode="numeric" style="width:90px" onchange="setMaintWarn('km',this.value)"></div>
     <div class="settingsrow" id="bk-custom-row" style="display:none;cursor:default"><span class="l">Ogni quanti giorni</span><input type="number" id="bk-custom" min="1" max="365" inputmode="numeric" style="width:90px" onchange="setBackupCustom(this.value)"></div>
-    <div class="settingsrow" onclick="showToast('Drive Telemetry Master (DTM) — v2.21')"><span class="l">Informazioni app</span><span class="r">DTM v2.15 ›</span></div>
+    <div class="settingsrow" onclick="showToast('Drive Telemetry Master (DTM) — v2.26')"><span class="l">Informazioni app</span><span class="r">DTM v2.26 ›</span></div>
   </div>
 
   <div class="sectionhead"><h3>Gestione dati</h3></div>
@@ -1265,8 +1357,30 @@ function togglePanel(panelId, btnId){
   panel.classList.toggle('open');
   document.getElementById(btnId).classList.toggle('on');
 }
+const DASH_MODS = ['mod-panoramica-viaggi','mod-andata-ritorno','mod-fattori','mod-percorsi','mod-grafici'];
+/* un tap sul titolo (o sul tasto) apre/chiude il blocco: da chiuso resta solo il titolo; la scelta viene ricordata */
 function toggleModule(id, on){
-  document.getElementById(id).classList.toggle('on', on);
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('collapsed', !on);
+  document.querySelectorAll('input[data-mod="'+id+'"]').forEach(i=>{ i.checked = on; });
+  state.settings.dashMods = state.settings.dashMods || {};
+  if(on) delete state.settings.dashMods[id]; else state.settings.dashMods[id] = false;
+  saveSettings();
+}
+function headTap(ev, id){
+  if(ev.target.closest('.miniicon') || ev.target.closest('label.switch') || ev.target.closest('a')) return;
+  toggleModule(id, document.getElementById(id).classList.contains('collapsed'));
+}
+function applyDashMods(){
+  const m = (state.settings && state.settings.dashMods) || {};
+  DASH_MODS.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const on = m[id] !== false;
+    el.classList.toggle('collapsed', !on);
+    document.querySelectorAll('input[data-mod="'+id+'"]').forEach(i=>{ i.checked = on; });
+  });
 }
 
 /* ---------- toggle generico lista/form ---------- */
@@ -1488,22 +1602,24 @@ function kmModel(range){
   if(rd0.length < 2) return null;
   const rd = [];
   rd0.forEach(r=>{ if(rd.length && rd[rd.length-1].date === r.date) rd[rd.length-1] = r; else rd.push(r); });
-  const DAY = 86400000, T = d=>Date.parse(d+'T00:00:00'), iso = ms=>isoLocal(new Date(ms));
-  const a = T(range.start), b = T(range.end) + DAY;
-  const tripKm = (d0, d1)=> state.trips.filter(t=>t.date >= d0 && t.date < d1).reduce((x,t)=>x+t.km, 0);
+  const dn = d => Math.round(Date.UTC(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)) / 86400000);
+  const di = n => new Date(n*86400000).toISOString().slice(0,10);
+  const a = dn(range.start), b = dn(range.end) + 1;
+  const tripKm = (d0, d1)=> state.trips.filter(t=>t.date >= di(d0) && t.date < di(d1)).reduce((x,t)=>x+t.km, 0);
   let total = 0, rate = 0;
   for(let i=0;i<rd.length-1;i++){
-    const tA = T(rd[i].date), tB = T(rd[i+1].date);
-    const nd = Math.round((tB-tA)/DAY), D = Math.max(0, rd[i+1].km - rd[i].km);
-    const W = tripKm(iso(tA + DAY), iso(tB + DAY));
+    const tA = dn(rd[i].date), tB = dn(rd[i+1].date);
+    const nd = tB - tA, D = Math.max(0, rd[i+1].km - rd[i].km);
+    const W = tripKm(tA+1, tB+1);
     const other = Math.max(0, D - W) / nd, scale = (W > D && W > 0) ? D / W : 1;
     if(i === rd.length-2) rate = other;
-    const oa = Math.max(tA + DAY, a), ob = Math.min(tB + DAY, b);
-    if(ob > oa) total += tripKm(iso(oa), iso(ob)) * scale + other * Math.round((ob-oa)/DAY);
+    const oa = Math.max(tA+1, a), ob = Math.min(tB+1, b);
+    if(ob > oa) total += tripKm(oa, ob) * scale + other * (ob - oa);
   }
-  const L = rd[rd.length-1], tL = T(L.date), tToday = T(isoLocal(new Date()));
-  const ts = Math.max(tL + DAY, a), tripsTail = state.trips.filter(t=>t.date >= iso(ts) && t.date <= range.end).reduce((x,t)=>x+t.km, 0);
-  const tailDays = Math.max(0, Math.round((Math.min(b, tToday) - ts) / DAY));
+  const L = rd[rd.length-1], tL = dn(L.date), tToday = dn(isoLocal(new Date()));
+  const ts = Math.max(tL+1, a);
+  const tripsTail = state.trips.filter(t=>t.date >= di(ts) && t.date <= range.end).reduce((x,t)=>x+t.km, 0);
+  const tailDays = Math.max(0, Math.min(b, tToday) - ts);
   const tailEst = rate * tailDays;
   total += tripsTail + tailEst;
   return {total: total, tailEst: tailEst, tailDays: tailDays, rate: rate, lastDate: L.date, lastKm: L.km};
@@ -1804,6 +1920,7 @@ function resetTripForm(){
     const el=document.getElementById(id); if(el) el.value='';
   });
   document.getElementById('tripRouteSelect').value='';
+  rpickOpen = false; renderRoutePicker();
   editingTripRoute = null;
   setTripDir('');
   setMeteo('');
@@ -1833,6 +1950,7 @@ function editTrip(id){
     const o = [...rsel.options].find(x=>x.value !== '' && x.textContent.split(' · ')[0] === t.route);
     if(o) rsel.value = o.value; else editingTripRoute = t.route;
   }
+  rpickOpen = false; renderRoutePicker();
   setTripDir(tripDirOf(t));
   setMeteo(t.meteo || '');
   document.getElementById('tripKm').value = String(t.km).replace('.',',');
@@ -2662,6 +2780,7 @@ function renderRoutes(){
   sel.innerHTML = '<option value="" selected>— Nessuno / inserisci manualmente —</option>'+
     (andata.length ? '<optgroup label="Andata">'+andata.map(opt).join('')+'</optgroup>' : '')+
     (ritorno.length ? '<optgroup label="Ritorno">'+ritorno.map(opt).join('')+'</optgroup>' : '');
+  renderRoutePicker();
 }
 let editingRouteId = null;
 function removeRoute(id){
@@ -2715,50 +2834,232 @@ async function saveRoute(){
 /* ============================================================
    DASHBOARD — ricalcolo aggregati
    ============================================================ */
-function recomputeDashboard(){
-  const range = dashRange || computeRangeForLabel('mese');
-  const trips = state.trips.filter(t=>inDashRange(t.date));
-  const n = trips.length;
-  const kmViaggi = trips.reduce((s,t)=>s+t.km,0);
+/* ---- metriche dei viaggi (usate per periodo corrente, precedente, andata/ritorno) ---- */
+function tripMetrics(trips){
+  const n = trips.length, km = trips.reduce((s,t)=>s+t.km,0);
   /* consumo medio pesato sui km: sum(consumo*km)/sum(km) */
-  const cTrips = trips.filter(t=>t.consumo>0 && t.km>0);
-  const cKm = cTrips.reduce((a,t)=>a+t.km,0);
-  const consumoMedio = cKm>0 ? cTrips.reduce((a,t)=>a+t.consumo*t.km,0)/cKm : null;
+  const cT = trips.filter(t=>t.consumo>0 && t.km>0), cKm = cT.reduce((a,t)=>a+t.km,0);
+  const consumo = cKm>0 ? cT.reduce((a,t)=>a+t.consumo*t.km,0)/cKm : null;
   /* velocità media pesata sul tempo (durata in minuti, o stimata da km/velocità) */
-  const vTrips = trips.filter(t=>t.velocita>0);
-  const vTime = vTrips.reduce((a,t)=>a+(t.durata>0 ? t.durata : t.km/t.velocita*60),0);
-  const velMedia = vTime>0 ? vTrips.reduce((a,t)=>a+t.velocita*(t.durata>0 ? t.durata : t.km/t.velocita*60),0)/vTime : null;
-  const pedaggi = trips.reduce((s,t)=>s+t.pedaggio,0);
-  const totaleBenzinaPedaggi = trips.reduce((s,t)=>s+t.totalCost,0);
-  const costoKmViaggi = kmViaggi>0 ? totaleBenzinaPedaggi/kmViaggi : 0;
-  const mediaViaggio = n>0 ? totaleBenzinaPedaggi/n : 0;
-
-  setKpiHtml('kpi-v-num', String(n));
-  setKpiHtml('kpi-v-km', numIt(kmViaggi)+'<small>km</small>');
-  setKpiHtml('kpi-v-consumo', consumoMedio!==null ? consumoMedio.toFixed(1).replace('.',',')+'<small>l/100</small>' : '—<small>l/100</small>');
-  setKpiHtml('kpi-v-vel', velMedia!==null ? Math.round(velMedia)+'<small>km/h</small>' : '—<small>km/h</small>');
-  setKpiHtml('kpi-v-costokm', euro(costoKmViaggi)+'<small>/km</small>');
-  setKpiHtml('kpi-v-mediaviaggio', euro(mediaViaggio));
-  setKpiHtml('kpi-v-pedaggi', euro(pedaggi));
-  setKpiHtml('kpi-v-totale', euro(totaleBenzinaPedaggi));
-
-  const fuelsInRange = state.fuels.filter(f=>inDashRange(f.date));
-  const maintInRange = state.maintCosts.filter(c=>inDashRange(c.date));
-  const speseFuel = fuelsInRange.reduce((s,f)=>s+f.spesa,0);
-  const speseManut = maintInRange.reduce((s,c)=>s+c.importo,0);
-  const speseTotali = speseFuel + pedaggi + speseManut;
+  const vT = trips.filter(t=>t.velocita>0);
+  const vTime = vT.reduce((a,t)=>a+(t.durata>0 ? t.durata : t.km/t.velocita*60),0);
+  const vel = vTime>0 ? vT.reduce((a,t)=>a+t.velocita*(t.durata>0 ? t.durata : t.km/t.velocita*60),0)/vTime : null;
+  const dT = trips.filter(t=>t.durata>0);
+  const durata = dT.length ? dT.reduce((a,t)=>a+t.durata,0)/dT.length : null;
+  const pedaggi = trips.reduce((s,t)=>s+t.pedaggio,0), totale = trips.reduce((s,t)=>s+t.totalCost,0);
+  return {n:n, km:km, consumo:consumo, vel:vel, durata:durata, pedaggi:pedaggi, totale:totale,
+          costoKm: km>0 ? totale/km : 0, mediaViaggio: n>0 ? totale/n : 0};
+}
+/* periodo precedente di pari durata; se il periodo è in corso, si confronta con lo stesso numero di giorni trascorsi */
+function shiftISO(d, n){ const x = new Date(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)+n); return isoLocal(x); }
+function prevSpan(range){
+  const DAY = 86400000, T = d=>Date.UTC(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10));
+  const len = Math.round((T(range.end) - T(range.start)) / DAY) + 1;
+  const elapsed = Math.max(1, Math.min(len, Math.round((T(isoLocal(new Date())) - T(range.start)) / DAY) + 1));
+  const start = shiftISO(range.start, -len);
+  return {start: start, end: shiftISO(start, elapsed-1)};
+}
+function setDelta(id, cur, prev, worseIfUp){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(cur === null || prev === null || !(prev > 0)){ el.textContent = ''; el.className = 'dl'; return; }
+  const pct = (cur - prev) / prev * 100;
+  if(Math.abs(pct) < 0.5){ el.className = 'dl'; el.textContent = '= invariato'; return; }
+  const up = pct > 0;
+  el.className = 'dl' + (worseIfUp ? (up ? ' bad' : ' good') : '');
+  el.textContent = (up ? '▲ +' : '▼ −') + Math.abs(pct).toFixed(1).replace('.',',') + '% vs prec.';
+}
+/* ---- numeri generali di un periodo (km, spesa, costo/km) ---- */
+function generalFigures(range){
+  const inR = d => !d || (d >= range.start && d <= range.end);
+  const trips = state.trips.filter(t=>inR(t.date));
+  const tm = tripMetrics(trips);
+  const speseFuel = state.fuels.filter(f=>inR(f.date)).reduce((s,f)=>s+f.spesa,0);
+  const speseManut = state.maintCosts.filter(c=>inR(c.date)).reduce((s,c)=>s+c.importo,0);
+  const speseTotali = speseFuel + tm.pedaggi + speseManut;
   const kmInt = kmInterp(range);
-  const kmPeriodo = kmInt === null ? (kmViaggi>0 ? kmViaggi : null) : Math.max(kmInt, kmViaggi);
+  const kmPeriodo = kmInt === null ? (tm.km>0 ? tm.km : null) : Math.max(kmInt, tm.km);
   /* costo al km: carburante di COMPETENZA dei km del periodo (non gli acquisti del periodo) + pedaggi + manutenzione */
   const fuelComp = fuelCostInRange(range);
-  const costoPeriodo = (fuelComp === null ? speseFuel : fuelComp) + pedaggi + speseManut;
-  const costoKmGenerale = (kmPeriodo && kmPeriodo>0) ? costoPeriodo/kmPeriodo : 0;
+  const costoPeriodo = (fuelComp === null ? speseFuel : fuelComp) + tm.pedaggi + speseManut;
+  return {kmPeriodo: kmPeriodo, speseTotali: speseTotali, consumoMedio: tm.consumo,
+          costoKm: (kmPeriodo && kmPeriodo>0) ? costoPeriodo/kmPeriodo : 0};
+}
+/* panoramica generale: ora nelle Statistiche, sul periodo scelto lì (se non scelto, quello della dashboard) */
+function recomputeGeneralKpis(){
+  const range = listRanges.stats || dashRange || computeRangeForLabel('mese');
+  const g = generalFigures(range);
+  setKpiHtml('kpi-g-km', g.kmPeriodo!==null ? numIt(g.kmPeriodo)+'<small>km</small>' : '—<small>km</small>');
+  setKpiHtml('kpi-g-spesa', euro(g.speseTotali));
+  setKpiHtml('kpi-g-consumo', g.consumoMedio!==null ? g.consumoMedio.toFixed(1).replace('.',',')+'<small>l/100</small>' : '—<small>l/100</small>');
+  setKpiHtml('kpi-g-costokm', euro(g.costoKm)+'<small>/km</small>');
+  kpiRange = range;
+  try{ updateFuelKpis(g.consumoMedio); } finally { kpiRange = null; }
+  const lab = document.getElementById('dash-period-label');
+  if(lab) lab.textContent = humanizePeriod((tfpSel && tfpSel.stats) || dashPeriodLabel, range);
+}
+/* ---- andata contro ritorno ---- */
+function renderAR(trips){
+  const el = document.getElementById('ar-block');
+  if(!el) return;
+  const A = [], R = [];
+  let senza = 0;
+  trips.forEach(t=>{ const d = tripDirOf(t); if(d === 'andata') A.push(t); else if(d === 'ritorno') R.push(t); else senza++; });
+  if(!A.length && !R.length){ el.innerHTML = '<div class="grouphint">Nessun viaggio con direzione nel periodo.</div>'; return; }
+  const a = tripMetrics(A), r = tripMetrics(R);
+  const n1x = v => v.toFixed(1).replace('.',',');
+  const better = (x, y) => (x === null || y === null || x === y) ? [false,false] : [x < y, y < x];
+  const bc = better(a.consumo, r.consumo), bk = better(a.km>0 ? a.costoKm : null, r.km>0 ? r.costoKm : null);
+  const row = (lab, va, vr, ba, br) => '<div class="al">'+lab+'</div><div class="av a-and'+(ba ? ' best' : '')+'">'+va+'</div><div class="av a-rit'+(br ? ' best' : '')+'">'+vr+'</div>';
+  const dash = '—';
+  let h = '<div class="artable"><div></div><div class="ah a-and" style="color:var(--cyan)">→ ANDATA</div><div class="ah a-rit" style="color:var(--amber)">← RITORNO</div>'
+    + row('Viaggi', a.n, r.n)
+    + row('Km', numIt(a.km), numIt(r.km))
+    + row('Consumo', a.consumo!==null ? n1x(a.consumo)+' <small style="font-weight:400;margin-left:3px">l/100</small>' : dash, r.consumo!==null ? n1x(r.consumo)+' <small style="font-weight:400;margin-left:3px">l/100</small>' : dash, bc[0], bc[1])
+    + row('Durata media', a.durata!==null ? Math.round(a.durata)+' min' : dash, r.durata!==null ? Math.round(r.durata)+' min' : dash)
+    + row('Velocità', a.vel!==null ? Math.round(a.vel)+' km/h' : dash, r.vel!==null ? Math.round(r.vel)+' km/h' : dash)
+    + row('€ / km', a.km>0 ? euro(a.costoKm) : dash, r.km>0 ? euro(r.costoKm) : dash, bk[0], bk[1])
+    + '</div>';
+  const notes = [];
+  if(a.consumo!==null && r.consumo!==null){
+    const d = (r.consumo - a.consumo) / a.consumo * 100;
+    notes.push(Math.abs(d) < 0.5 ? 'Andata e ritorno consumano uguale.' : 'Il <b>ritorno</b> consuma <b>'+(d>0 ? '+' : '−')+Math.abs(d).toFixed(1).replace('.',',')+'%</b> rispetto all\'andata ('+A.length+' contro '+R.length+' viaggi).');
+  }
+  if(a.durata!==null && r.durata!==null){
+    const dd = Math.round(r.durata - a.durata);
+    if(dd !== 0) notes.push('Il ritorno dura '+Math.abs(dd)+' min '+(dd>0 ? 'in più' : 'in meno')+'.');
+  }
+  if(senza) notes.push(senza+(senza===1 ? ' viaggio senza direzione non incluso.' : ' viaggi senza direzione non inclusi.'));
+  h += notes.length ? '<div class="arnote">'+notes.join(' ')+'</div>' : '';
+  el.innerHTML = h;
+}
 
-  setKpiHtml('kpi-g-km', kmPeriodo!==null ? numIt(kmPeriodo)+'<small>km</small>' : '—<small>km</small>');
-  setKpiHtml('kpi-g-spesa', euro(speseTotali));
-  setKpiHtml('kpi-g-consumo', consumoMedio!==null ? consumoMedio.toFixed(1).replace('.',',')+'<small>l/100</small>' : '—<small>l/100</small>');
-  setKpiHtml('kpi-g-costokm', euro(costoKmGenerale)+'<small>/km</small>');
-  updateFuelKpis(consumoMedio);
+/* ---- cosa fa salire il consumo (v2.25) ---- */
+const FAT_MIN = 3;
+const FATTORI = [
+  {t:'Meteo', c:'#4db3ff', ord:['Sole','Pioggia','Neve'], g:t=> t.meteo==='sole' ? 'Sole' : t.meteo==='pioggia' ? 'Pioggia' : t.meteo==='neve' ? 'Neve' : null},
+  {t:'Temperatura', c:'#ff8a3d', ord:['Freddo <10°','Mite 10–20°','Caldo >20°'], g:t=> !t.temp ? null : (t.temp < 10 ? 'Freddo <10°' : t.temp <= 20 ? 'Mite 10–20°' : 'Caldo >20°')},
+  {t:'Aria condizionata', c:'var(--cyan)', ord:['Spenta','Livello 1','Livello 2','Livello 3'], g:t=> t.acLevel > 0 ? 'Livello '+t.acLevel : 'Spenta'},
+  {t:'Finestrini', c:'var(--green)', ord:['Chiusi','Aperti'], g:t=> t.finestrini ? 'Aperti' : 'Chiusi'},
+  {t:'Traffico', c:'var(--red)', ord:['Basso (1-2)','Medio (3)','Alto (4-5)'], g:t=> !t.traffico ? null : (t.traffico <= 2 ? 'Basso (1-2)' : t.traffico === 3 ? 'Medio (3)' : 'Alto (4-5)')},
+  {t:'Modalità di guida', c:'#a78bfa', ord:['Sport','Standard','Economy'], g:t=> ({sport:'Sport', standard:'Standard', economy:'Economy'})[t.dna] || null}
+];
+function renderFattori(trips){
+  const el = document.getElementById('fat-block');
+  if(!el) return;
+  const ct = trips.filter(t=>t.consumo>0 && t.km>0);
+  const avg = tripMetrics(ct).consumo;
+  if(ct.length < FAT_MIN*2 || avg === null){
+    el.innerHTML = '<div class="grouphint">Servono almeno '+(FAT_MIN*2)+' viaggi con consumo nel periodo per confrontare le condizioni (ora: '+ct.length+').</div>';
+    return;
+  }
+  const fmt = v => v.toFixed(1).replace('.',',');
+  let best = null, cards = '';
+  FATTORI.forEach(f=>{
+    const groups = {};
+    ct.forEach(t=>{ const k = f.g(t); if(k !== null) (groups[k] || (groups[k] = [])).push(t); });
+    const rows = f.ord.filter(k=>groups[k] && groups[k].length >= FAT_MIN).map(k=>{
+      const m = tripMetrics(groups[k]), d = (m.consumo - avg) / avg * 100;
+      if(!best || Math.abs(d) > Math.abs(best.d)) best = {f:f.t, k:k, d:d, n:groups[k].length};
+      return {k:k, n:groups[k].length, v:m.consumo, d:d};
+    });
+    let body;
+    if(rows.length < 2) body = '<div class="fnone">Dati insufficienti: servono almeno '+FAT_MIN+' viaggi in almeno due gruppi.</div>';
+    else body = rows.map(r=>{
+      const w = Math.min(Math.abs(r.d), 25) / 25 * 50, strong = Math.abs(r.d) >= 2;
+      return '<div class="fr"><div class="fl">'+r.k+'<small>'+r.n+' viaggi</small></div><div class="dv"><i class="'+(r.d >= 0 ? 'up' : 'dn')+'" style="width:'+w.toFixed(1)+'%"></i></div><div class="fv">'+fmt(r.v)+'</div><div class="fd'+(strong ? (r.d > 0 ? ' bad' : ' good') : '')+'">'+(strong ? (r.d > 0 ? '+' : '−')+Math.abs(r.d).toFixed(0)+'%' : '≈')+'</div></div>';
+    }).join('');
+    cards += '<div class="fcard" style="--cc:'+f.c+'"><div class="fh">'+f.t+'</div>'+body+'</div>';
+  });
+  let head = '<div class="fnote">Media del periodo: <b>'+fmt(avg)+' l/100</b> su '+ct.length+' viaggi. Le barre mostrano quanto ogni condizione si scosta dalla media: a destra consuma di più, a sinistra di meno. Si confrontano solo gruppi con almeno '+FAT_MIN+' viaggi.';
+  if(best && Math.abs(best.d) >= 2) head += ' <b>Scostamento maggiore: '+best.k+' ('+best.f.toLowerCase()+') '+(best.d > 0 ? '+' : '−')+Math.abs(best.d).toFixed(0)+'%</b> su '+best.n+' viaggi.';
+  head += '</div>';
+  const foot = ct.length < 20 ? '<div class="fnote">Con pochi viaggi sono indizi, non prove: le condizioni si sovrappongono (la pioggia spesso porta più traffico).</div>' : '';
+  el.innerHTML = head + cards + foot;
+}
+/* ---- percorsi e viaggi anomali ---- */
+function renderPercorsi(trips){
+  const el = document.getElementById('perc-block');
+  if(!el) return;
+  const fmt = v => v.toFixed(1).replace('.',',');
+  const avg = tripMetrics(trips.filter(t=>t.consumo>0 && t.km>0)).consumo;
+  const by = {};
+  trips.forEach(t=>{ if(t.route) (by[t.route] || (by[t.route] = [])).push(t); });
+  const names = Object.keys(by).sort((a,b)=>by[b].length - by[a].length);
+  if(!names.length){ el.innerHTML = '<div class="grouphint">Nessun viaggio con un percorso nel periodo.</div>'; return; }
+  let h = names.map(nm=>{
+    const m = tripMetrics(by[nm]), r = state.routes.find(x=>x.nome === nm);
+    const col = r ? (r.tipo === 'ritorno' ? 'var(--amber)' : 'var(--cyan)') : 'var(--muted)';
+    const nC = by[nm].filter(t=>t.consumo>0 && t.km>0).length;
+    let cons = '<b>—</b>', dl = '';
+    if(m.consumo !== null){
+      cons = '<b>'+fmt(m.consumo)+'</b><small>l/100</small>';
+      if(avg !== null && nC >= FAT_MIN){ const d = (m.consumo - avg) / avg * 100; if(Math.abs(d) >= 2) dl = '<em class="'+(d > 0 ? 'bad' : 'good')+'">'+(d > 0 ? '+' : '−')+Math.abs(d).toFixed(0)+'%</em>'; }
+    }
+    return '<div class="prow" style="border-left-color:'+col+'"><div class="pn"><b>'+esc(nm)+'</b><small>'+m.n+(m.n === 1 ? ' viaggio' : ' viaggi')+' · '+numIt(m.km / m.n)+' km medi</small></div><div class="pc">'+cons+dl+'</div><div class="pd">'+(m.durata !== null ? Math.round(m.durata)+' min' : '—')+' · '+euro(m.mediaViaggio)+' a viaggio</div></div>';
+  }).join('');
+  /* anomalie: consumo di un viaggio ≥15% (e ≥0,5 l/100) sopra il solito del percorso, calcolato sullo storico senza quel viaggio */
+  const anomalies = [];
+  let haveHistory = false;
+  trips.forEach(t=>{
+    if(!t.route || !(t.consumo > 0 && t.km > 0)) return;
+    const others = state.trips.filter(x=>x.route === t.route && x.id !== t.id && x.consumo > 0 && x.km > 0);
+    if(others.length < 3) return;
+    haveHistory = true;
+    const base = tripMetrics(others).consumo, d = (t.consumo - base) / base * 100;
+    if(d >= 15 && t.consumo - base >= 0.5) anomalies.push({t:t, base:base, d:d});
+  });
+  anomalies.sort((a,b)=>b.d - a.d);
+  h += '<div class="subh">Viaggi sopra il solito</div>';
+  if(!haveHistory) h += '<div class="fnote">Servono almeno 4 viaggi sullo stesso percorso per riconoscere quelli anomali.</div>';
+  else if(!anomalies.length) h += '<div class="fnote">Nessun viaggio nel periodo consuma molto più del solito per il suo percorso.</div>';
+  else h += anomalies.slice(0,6).map(a=>{
+    const t = a.t, cond = [];
+    if(METEO_LABEL[t.meteo]) cond.push(METEO_LABEL[t.meteo].toLowerCase());
+    if(t.temp) cond.push(numIt(t.temp)+'°C');
+    if(t.traffico > 0) cond.push('traffico '+t.traffico+'/5');
+    if(t.acLevel > 0) cond.push('A/C '+t.acLevel+'/3');
+    if(t.finestrini) cond.push('finestrini aperti');
+    cond.push('stile '+dnaMeta(t.dna).label.toLowerCase());
+    return '<div class="anom"><b>'+esc(t.dateDisp || t.date)+' · '+esc(t.route)+'</b> — <b>'+fmt(t.consumo)+' l/100</b> (+'+a.d.toFixed(0)+'% sul solito '+fmt(a.base)+')<small>'+cond.join(' · ')+'</small></div>';
+  }).join('');
+  el.innerHTML = h;
+}
+
+function recomputeDashboard(){
+  applyDashMods();
+  const range = dashRange || computeRangeForLabel('mese');
+  const trips = state.trips.filter(t=>inDashRange(t.date));
+  const m = tripMetrics(trips);
+  setKpiHtml('kpi-v-num', String(m.n));
+  setKpiHtml('kpi-v-km', numIt(m.km)+'<small>km</small>');
+  setKpiHtml('kpi-v-consumo', m.consumo!==null ? m.consumo.toFixed(1).replace('.',',')+'<small>l/100</small>' : '—<small>l/100</small>');
+  setKpiHtml('kpi-v-vel', m.vel!==null ? Math.round(m.vel)+'<small>km/h</small>' : '—<small>km/h</small>');
+  setKpiHtml('kpi-v-costokm', euro(m.costoKm)+'<small>/km</small>');
+  setKpiHtml('kpi-v-mediaviaggio', euro(m.mediaViaggio));
+  setKpiHtml('kpi-v-pedaggi', euro(m.pedaggi));
+  setKpiHtml('kpi-v-totale', euro(m.totale));
+  /* confronto con il periodo precedente */
+  const ps = prevSpan(range), pm = tripMetrics(state.trips.filter(t=>t.date >= ps.start && t.date <= ps.end));
+  setDelta('dl-v-num', m.n, pm.n, false);
+  setDelta('dl-v-km', m.km, pm.km, false);
+  setDelta('dl-v-consumo', m.consumo, pm.consumo, true);
+  setDelta('dl-v-vel', m.vel, pm.vel, false);
+  setDelta('dl-v-costokm', m.n ? m.costoKm : null, pm.n ? pm.costoKm : null, true);
+  setDelta('dl-v-mediaviaggio', m.n ? m.mediaViaggio : null, pm.n ? pm.mediaViaggio : null, true);
+  setDelta('dl-v-pedaggi', m.pedaggi, pm.pedaggi, true);
+  setDelta('dl-v-totale', m.totale, pm.totale, true);
+  const note = document.getElementById('v-prev-note');
+  if(note) note.textContent = pm.n ? 'Frecce: confronto con '+rangeText(ps)+' ('+pm.n+(pm.n===1 ? ' viaggio' : ' viaggi')+').' : 'Nessun viaggio in '+rangeText(ps)+': confronto non disponibile.';
+  renderAR(trips);
+  renderFattori(trips);
+  renderPercorsi(trips);
+  /* riga di sintesi */
+  const g = generalFigures(range);
+  const k = document.getElementById('dsum-km'), sp = document.getElementById('dsum-spesa');
+  if(k) k.textContent = g.kmPeriodo!==null ? numIt(g.kmPeriodo)+' km' : '—';
+  if(sp) sp.textContent = euro(g.speseTotali);
+  recomputeGeneralKpis();
   renderCharts();
   updateBackupUI();
   renderManut();
@@ -2789,6 +3090,39 @@ function toggleChip(chip,targetId){
   chip.classList.toggle('on');
   document.getElementById(targetId).classList.toggle('on');
 }
+
+/* ---------- selettore percorsi (v2.22) ---------- */
+let rpickOpen = false;
+function toggleRoutePicker(){ rpickOpen = !rpickOpen; renderRoutePicker(); }
+function pickRoute(id){
+  const sel = document.getElementById('tripRouteSelect');
+  sel.value = id === '' ? '' : String(id);
+  applyRoute(sel);
+  rpickOpen = false;
+  renderRoutePicker();
+}
+function renderRoutePicker(){
+  const sel = document.getElementById('tripRouteSelect'), btn = document.getElementById('rpick-btn'), panel = document.getElementById('rpick-panel');
+  if(!sel || !btn || !panel) return;
+  const CY = 'var(--cyan)', AM = 'var(--amber)';
+  const cur = state.routes.find(x=>String(x.id) === sel.value);
+  if(cur){
+    const rit = cur.tipo === 'ritorno', c = rit ? AM : CY;
+    btn.style.borderColor = c;
+    btn.innerHTML = '<span class="rdir" style="color:'+c+'">'+(rit ? '←' : '→')+'</span><span class="rk" style="color:'+c+'">'+numIt(cur.km)+'<small>km</small></span><span class="rn">'+esc(cur.nome)+'</span><span class="rclr" onclick="event.stopPropagation();pickRoute(\'\')">✕</span>';
+  } else {
+    btn.style.borderColor = '';
+    btn.innerHTML = '<span class="rph">Scegli percorso salvato</span><span class="rcar">'+(rpickOpen ? '▴' : '▾')+'</span>';
+  }
+  const andata = state.routes.filter(r=>r.tipo !== 'ritorno'), ritorno = state.routes.filter(r=>r.tipo === 'ritorno');
+  const row = (r,c) => '<button type="button" class="rrow'+(String(r.id) === sel.value ? ' sel' : '')+'" style="border-left-color:'+c+'" onclick="pickRoute('+r.id+')"><span class="rk" style="color:'+c+'">'+numIt(r.km)+'<small>km</small></span><span class="rn">'+esc(r.nome)+'</span>'+(r.pedaggio > 0 ? '<span class="rped">€ '+r.pedaggio.toFixed(2).replace('.',',')+'</span>' : '')+'</button>';
+  const group = (titolo, c, bg, list) => list.length ? '<div class="rgh" style="color:'+c+';background:'+bg+'">'+titolo+'</div>'+list.map(r=>row(r,c)).join('') : '';
+  panel.innerHTML = state.routes.length
+    ? '<button type="button" class="rrow none" onclick="pickRoute(\'\')">Nessuno · inserisci a mano</button>'+group('→ Andata', CY, 'rgba(0,224,255,.10)', andata)+group('← Ritorno', AM, 'rgba(255,176,32,.12)', ritorno)
+    : '<div class="grouphint" style="margin:8px">Nessun percorso salvato.</div>';
+  panel.style.display = rpickOpen ? 'block' : 'none';
+}
+
 function applyRoute(sel){
   const opt = sel.options[sel.selectedIndex];
   const km = opt.getAttribute('data-km') || '';
@@ -2852,6 +3186,8 @@ function updateDashboardPeriod(label, yearOverride, customStart, customEnd){
   tfpRender('dash');
   const labelEl = document.getElementById('dash-period-label');
   if(labelEl) labelEl.textContent = humanizePeriod(label, dashRange);
+  const label2 = document.getElementById('dash-period-label2');
+  if(label2) label2.textContent = humanizePeriod(label, dashRange);
   recomputeDashboard();
 }
 
@@ -2966,7 +3302,7 @@ function updateFuelKpis(consumoViaggi){
   const note = document.getElementById('rif-note');
   if(!note) return;
   const rdS = readingsSorted(), lastR = rdS.length ? rdS[rdS.length-1] : null;
-  const tail = (lastR && dashRange && dashRange.end > lastR.date) ? 'Km fermi all\'ultima lettura del '+fmtDateDisp(lastR.date)+' (più i viaggi registrati): si completano al prossimo rifornimento o lettura. ' : '';
+  const tail = (lastR && (kpiRange || dashRange) && (kpiRange || dashRange).end > lastR.date) ? 'Km fermi all\'ultima lettura del '+fmtDateDisp(lastR.date)+' (più i viaggi registrati): si completano al prossimo rifornimento o lettura. ' : '';
   if(!st && !exact){ note.textContent = tail.trim(); note.style.display = tail ? 'block' : 'none'; return; }
   let msg = tail;
   if(exact) msg = 'Consumo reale misurato da pieno a pieno su '+segs.length+(segs.length===1?' tratto':' tratti')+' ('+numIt(Math.round(segKm))+' km). ';
@@ -3052,7 +3388,7 @@ function inListRange(scope, dateStr){
 function renderListScope(scope){
   if(scope==='fuel' || scope==='fuelall') renderFuels();
   else if(scope==='tripsall') renderTrips();
-  else if(scope==='stats') renderCharts();
+  else if(scope==='stats'){ recomputeGeneralKpis(); renderCharts(); }
 }
 const FUEL_EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px"><path d="M6 3h9v18H6z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-3 0v-4"/><path d="M9 7h3"/></svg>';
 const TRIP_EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
@@ -3505,9 +3841,11 @@ function initPeriodPickers(){
   Object.keys(listRanges).forEach(scope=>{ listRanges[scope] = computeRangeForLabel(tfpSel[scope]); tfpRender(scope); });
   tfpRender('dash');
 }
+let kpiRange = null;
 function inDashRange(dateStr){
-  if(!dashRange || !dateStr) return true;
-  return dateStr >= dashRange.start && dateStr <= dashRange.end;
+  const r = kpiRange || dashRange;
+  if(!r || !dateStr) return true;
+  return dateStr >= r.start && dateStr <= r.end;
 }
 function buildDateSelectors(){
   document.querySelectorAll('.sel-day').forEach(sel=>{
@@ -3932,7 +4270,7 @@ function goBackup(){
 function buildBackupPayload(){
   return {
     app: 'Drive Telemetry Master',
-    version: '2.21',
+    version: '2.26',
     exportedAt: new Date().toISOString(),
     settings: {
       backupIntervalDays: state.settings.backupIntervalDays,
