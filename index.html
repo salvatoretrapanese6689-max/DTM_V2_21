@@ -7,7 +7,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Drive Telemetry Master (DTM) — v2.27</title>
+<title>Drive Telemetry Master (DTM) — v2.29</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -248,8 +248,8 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
   font-family:var(--font-display);font-weight:700;font-size:calc(12px*var(--fs,1));letter-spacing:.5px;text-align:center;cursor:pointer}
 .dnabtn small{display:block;font-family:var(--font-body);font-weight:400;font-size:calc(8.5px*var(--fs,1));margin-top:2px;opacity:.75;text-transform:none;letter-spacing:0}
 .dnabtn.active.sport{background:linear-gradient(135deg,var(--red),var(--red-deep));color:#fff;border-color:var(--red)}
-.dnabtn.active.standard{background:linear-gradient(135deg,var(--cyan-deep),#083a47);color:#fff;border-color:var(--cyan)}
-.dnabtn.active.economy{background:linear-gradient(135deg,var(--green),var(--green-deep));color:#fff;border-color:var(--green)}
+.dnabtn.active.standard{background:linear-gradient(135deg,#f2f5f8,#aeb7c2);color:#0b0e12;border-color:#fff}
+.dnabtn.active.economy{background:linear-gradient(135deg,#3b82f6,#1e4fb3);color:#fff;border-color:#3b82f6}
 
 .segrow{display:flex;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;overflow-x:auto}
 .segrow::-webkit-scrollbar{display:none}
@@ -471,6 +471,36 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
 .sectionhead.tap h3:after{content:'▾';margin-left:8px;color:var(--muted);font-size:calc(11px*var(--fs,1))}
 .togglesection.collapsed .sectionhead.tap h3:after{content:'▸'}
 .sectionhead.tap h3 + .switch,.sectionhead.tap h3 + .miniicon{margin-left:auto}
+
+/* v2.28 — costi gestione */
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:4px 0 12px}
+.catbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:9px 3px;min-height:64px;border:1.5px solid var(--line);border-radius:12px;background:#0b0e12;color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:calc(10.5px*var(--fs,1));cursor:pointer;text-align:center;line-height:1.15}
+.catbtn svg{width:23px;height:23px;color:var(--cc)}
+.catbtn.on{border-color:var(--cc);color:#fff;background:rgba(255,255,255,.07)}
+.ripbtn{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#0b0e12;color:var(--muted);font-family:var(--font-display);font-weight:700;font-size:calc(13px*var(--fs,1));cursor:pointer;text-align:left}
+.ripbtn svg{width:22px;height:22px;flex:none}
+.ripbtn .rsw{margin-left:auto;width:34px;height:20px;border-radius:10px;background:rgba(255,255,255,.12);position:relative;flex:none}
+.ripbtn .rsw:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.ripbtn.on{border-color:var(--cyan);color:#fff}
+.ripbtn.on .rsw{background:var(--cyan)}
+.ripbtn.on .rsw:after{left:16px}
+#mc-rip-opts{margin-top:8px}
+.catline{display:flex;align-items:center;gap:6px}
+.catbar{height:7px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:4px}
+.catbar i{display:block;height:100%;border-radius:4px}
+.csrow{padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
+.csrow:first-child{border-top:0}
+.csrow .cst{display:flex;align-items:center;gap:8px;font-size:calc(12.5px*var(--fs,1))}
+.csrow .cst b{margin-left:auto;font-family:var(--font-display)}
+.csrow .cst small{color:var(--muted);font-size:calc(10.5px*var(--fs,1));min-width:34px;text-align:right}
+.ripbadge{display:inline-block;border:1px solid var(--cyan);color:var(--cyan);border-radius:8px;padding:0 6px;font-size:calc(10px*var(--fs,1));font-weight:700;margin-left:4px}
+
+/* v2.29 — schermata Costi con promemoria */
+.frombox{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(0,224,255,.07);border:1px solid var(--cyan);border-radius:12px;padding:9px 11px;margin:6px 0 12px;font-size:calc(12px*var(--fs,1));line-height:1.45}
+.frombox b{color:#fff}
+.frombox button{margin-left:auto}
+.btn.small.amber{background:linear-gradient(135deg,var(--amber),#b5760f);color:#fff}
+.schedact{margin-top:8px}
 </style>
 </head><body>
 <div class="app">
@@ -613,7 +643,7 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
     </div>
   </div>
 
-  <div class="sectionhead"><h3>Promemoria &amp; manutenzione</h3><a onclick="goManutenzione()">Vedi tutti</a></div>
+  <div class="sectionhead"><h3>Promemoria</h3><a onclick="goManutenzione()">Vedi tutti</a></div>
   <div class="list" id="dash-promemoria-items"></div>
 </div>
 
@@ -666,7 +696,7 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
    <div class="drvbox c-ac"><svg class="ci fan" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(11 12)"><circle r="10.2"/><path d="M0 0C-1.6-3.2-1.2-7 1.4-8C4.6-8.8 6-5 4-2.6C3-1.3 1.5-.5 0 0Z"/><path d="M0 0C-1.6-3.2-1.2-7 1.4-8C4.6-8.8 6-5 4-2.6C3-1.3 1.5-.5 0 0Z" transform="rotate(120)"/><path d="M0 0C-1.6-3.2-1.2-7 1.4-8C4.6-8.8 6-5 4-2.6C3-1.3 1.5-.5 0 0Z" transform="rotate(240)"/><circle r="1.4" fill="currentColor" stroke="none"/></g><path d="M23 8h5a2 2 0 1 0-2-2"/><path d="M23 12.5h7.5"/><path d="M23 17h5a2 2 0 1 1-2 2"/></svg><div class="dots" id="tf-ac-dots"><div class="dot" onclick="pickTraffic(this)">1</div><div class="dot" onclick="pickTraffic(this)">2</div><div class="dot" onclick="pickTraffic(this)">3</div></div></div>
   </div>
   <div class="drvbox c-traffic"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17v-4l2-5h14l2 5v4z"/><path d="M3 13h18"/><circle cx="7.5" cy="14.5" r=".6"/><circle cx="16.5" cy="14.5" r=".6"/><path d="M5 17v2M19 17v2"/></svg><div class="dots wide" id="tf-traffic-dots"><div class="dot" onclick="pickTraffic(this)">1</div><div class="dot" onclick="pickTraffic(this)">2</div><div class="dot" onclick="pickTraffic(this)">3</div><div class="dot" onclick="pickTraffic(this)">4</div><div class="dot" onclick="pickTraffic(this)">5</div></div></div>
-  <div class="drvbox c-mode"><div class="dna"><div class="dnabtn sport" onclick="pickDna(this)">SPORT</div><div class="dnabtn active standard" onclick="pickDna(this)">STANDARD</div><div class="dnabtn economy" onclick="pickDna(this)">ECONOMY</div></div></div>
+  <div class="drvbox c-mode"><div class="dna"><div class="dnabtn sport" onclick="pickDna(this)">SPORT</div><div class="dnabtn active standard" onclick="pickDna(this)">NORMAL</div><div class="dnabtn economy" onclick="pickDna(this)">ALL WEATHER</div></div></div>
   <span class="tag" id="tf-fuel-mode-tag" style="display:none"></span>
  </div>
  <div class="hr"></div>
@@ -764,7 +794,7 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
     <button class="active" id="drive-tab-vettura" onclick="showCarTab(this,'car-vettura')">Vettura</button>
     <button id="drive-tab-guidatore" onclick="showCarTab(this,'car-guidatore')">Guidatore</button>
     <button id="drive-tab-km" onclick="showCarTab(this,'car-km')">Km</button>
-    <button id="drive-tab-manut" onclick="showCarTab(this,'car-manut')">Manutenz.</button>
+    <button id="drive-tab-percorsi" onclick="showCarTab(this,'car-percorsi')">Percorsi</button>
     <button id="drive-tab-regen" onclick="showCarTab(this,'car-regen')">Rigenerazione</button>
     <button id="drive-tab-note" onclick="showCarTab(this,'car-note')">Note</button>
   </div>
@@ -821,11 +851,11 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
       <h2 id="guidatore-title" style="text-align:center;font-family:var(--font-display);font-weight:700;font-size:calc(17px*var(--fs,1));letter-spacing:.5px;margin:0;text-transform:none">Nessun guidatore configurato</h2>
       <p style="text-align:center;color:var(--muted);font-size:calc(11.5px*var(--fs,1));margin:2px 0 14px">Guidatore principale</p>
 
-      <div class="sectionhead"><h3>Stile di guida preferito</h3></div>
+      <div class="sectionhead"><h3>Modalità di guida preferita (DNA)</h3></div>
       <div class="dna" id="driver-dna">
         <div class="dnabtn sport" onclick="pickDriverDna(this)">SPORT<small>reattiva</small></div>
-        <div class="dnabtn standard" onclick="pickDriverDna(this)">STANDARD<small>bilanciata</small></div>
-        <div class="dnabtn economy" onclick="pickDriverDna(this)">ECONOMY<small>risparmio</small></div>
+        <div class="dnabtn standard" onclick="pickDriverDna(this)">NORMAL<small>bilanciata</small></div>
+        <div class="dnabtn economy" onclick="pickDriverDna(this)">ALL WEATHER<small>più grip</small></div>
       </div>
       <div class="hint">Questa modalità viene proposta automaticamente ogni volta che registri un nuovo viaggio. Può comunque essere cambiata caso per caso.</div>
       <button class="btn outline" style="width:100%;margin-top:16px" onclick="openDriverForm()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Modifica profilo guidatore</button>
@@ -888,76 +918,8 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
     </div>
   </div>
 
-  <div id="car-manut" class="subscreen">
-    <div class="aggtotal">
-      <div><div class="l">Spesa manutenzione totale</div><div class="v" id="agg-manut-cost">€ 0,00</div></div>
-      <button class="btn small" style="background:linear-gradient(135deg,var(--amber),#b5760f)" onclick="toggleSection('manut-list','manut-costo-form',true)">＋ Registra costo</button>
-    </div>
-
-    <div id="manut-list">
-      <div class="sectionhead"><h3>Scadenze</h3><a onclick="toggleSection('manut-list','manut-scad-form',true)">+ Aggiungi</a></div>
-      <div class="list" id="manut-scad-items"></div>
-
-      <div class="sectionhead"><h3>Storico costi manutenzione</h3></div>
-      <div class="list" id="manut-costo-items"></div>
-      <div class="hint">Ogni costo si registra con data, km e importo — stessa logica del contachilometri: sempre modificabile e cancellabile, e concorre al totale spesa auto in Dashboard.</div>
-    </div>
-
-    <div id="manut-scad-form" class="card" style="display:none">
-      <h2>Nuova scadenza</h2>
-      <label>Tipo</label>
-      <select class="formsel" id="ms-tipo" onchange="onSchedTipo(this.value)">
-        <option value="">Altro</option><option value="assicurazione">Assicurazione</option><option value="bollo">Bollo auto</option><option value="revisione">Revisione</option><option value="tagliando">Tagliando</option>
-      </select>
-      <label>Descrizione</label><input type="text" id="ms-desc" placeholder="es. Tagliando olio">
-      <div class="hint" style="margin:6px 2px">Indica la data, i km o entrambi: l'app ti avvisa per quello che scade prima.</div>
-      <div class="formgrid">
-        <div><label>Data prevista (facoltativa)</label><input type="date" id="ms-date" data-optional></div>
-        <div><label>Km previsti (facoltativi)</label><input type="text" inputmode="numeric" id="ms-km" placeholder="es. 130000" oninput="sanitizeDecimal(this)"></div>
-      </div>
-      <label>Ripeti ogni</label>
-      <select class="formsel" id="ms-ripeti">
-        <option value="0">Non ripetere</option><option value="6">6 mesi</option><option value="12">12 mesi (anno)</option><option value="24">24 mesi (2 anni)</option>
-      </select>
-      <div class="hint" style="margin:6px 2px">Con la ripetizione, quando segni la scadenza come fatta l'app ne crea subito una nuova (serve la data prevista).</div>
-      <div class="btnrow">
-        <button class="btn ghost" onclick="toggleSection('manut-list','manut-scad-form',false)">Annulla</button>
-        <button class="btn" onclick="saveScadenza()">Salva scadenza</button>
-      </div>
-    </div>
-
-    <div id="manut-costo-form" class="card" style="display:none">
-      <h2>Nuovo costo manutenzione</h2>
-      <label>Descrizione</label><input type="text" id="mc-desc" placeholder="es. Tagliando completo">
-      <div class="formgrid">
-        <div><label>Data</label><input type="date" id="mc-date"></div>
-        <div><label>Km</label><input type="text" inputmode="numeric" id="mc-km" placeholder="es. 128450" oninput="sanitizeDecimal(this)"></div>
-        <div class="full"><label>Importo €</label><input type="text" inputmode="decimal" id="mc-importo" placeholder="es. 180,00" oninput="sanitizeDecimal(this)"></div>
-      </div>
-      <div class="btnrow">
-        <button class="btn ghost" onclick="toggleSection('manut-list','manut-costo-form',false)">Annulla</button>
-        <button class="btn" onclick="saveManutCosto()">Salva costo</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="car-note" class="subscreen">
-    <div class="card">
-      <div class="editbanner" id="note-edit-banner" style="display:none">✏️ Stai modificando una nota <a onclick="cancelNoteEdit()">Annulla modifica</a></div>
-      <h2>Nuova nota</h2>
-      <textarea rows="4" id="note-text" placeholder="Es. Rumore leggero dalla sospensione anteriore destra, da controllare al prossimo tagliando."></textarea>
-      <button class="btn" style="width:100%;margin-top:12px" onclick="saveNote()">Salva nota</button>
-    </div>
-    <div class="sectionhead"><h3>Note salvate</h3></div>
-    <div class="list" id="note-items"></div>
-  </div>
-</div>
-
-<!-- ============ PERCORSI ============ -->
-<div id="s-routes" class="screen">
-  <div class="pagetitle"><div class="bar"></div><h1>Percorsi</h1></div>
-
-  <div id="routes-list">
+  <div id="car-percorsi" class="subscreen">
+ <div id="routes-list">
     <button class="cta primary" style="width:100%;margin-bottom:14px;border:0;border-radius:15px;padding:14px 10px;color:#fff;text-align:left;background:linear-gradient(135deg,var(--red),var(--red-deep))" onclick="openNewRoute()">
       <span style="font-family:var(--font-display);font-weight:700;font-size:calc(13.5px*var(--fs,1));display:block">＋ NUOVO PERCORSO</span><span style="font-size:calc(10px*var(--fs,1));opacity:.85;display:block;margin-top:3px">Salva un tragitto ricorrente</span>
     </button>
@@ -981,7 +943,89 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
       </div>
     </div>
   </div>
+  </div>
+
+  <div id="car-note" class="subscreen">
+    <div class="card">
+      <div class="editbanner" id="note-edit-banner" style="display:none">✏️ Stai modificando una nota <a onclick="cancelNoteEdit()">Annulla modifica</a></div>
+      <h2>Nuova nota</h2>
+      <textarea rows="4" id="note-text" placeholder="Es. Rumore leggero dalla sospensione anteriore destra, da controllare al prossimo tagliando."></textarea>
+      <button class="btn" style="width:100%;margin-top:12px" onclick="saveNote()">Salva nota</button>
+    </div>
+    <div class="sectionhead"><h3>Note salvate</h3></div>
+    <div class="list" id="note-items"></div>
+  </div>
 </div>
+
+<!-- ============ COSTI ============ -->
+<div id="s-costs" class="screen">
+  <div class="pagetitle"><div class="bar"></div><h1>Costi</h1></div>
+  <div class="segrow">
+   <button class="active" id="costs-tab-costi" onclick="showCostsTab(this,'costs-costi')">Costi</button>
+   <button id="costs-tab-prom" onclick="showCostsTab(this,'costs-prom')">Promemoria</button>
+  </div>
+  <div id="costs-costi" class="subscreen active">
+   <div class="aggtotal">
+      <div><div class="l">Costi gestione totali</div><div class="v" id="agg-manut-cost">€ 0,00</div></div>
+      <button class="btn small" style="background:linear-gradient(135deg,var(--amber),#b5760f)" onclick="openNewCosto()">＋ Registra costo</button>
+    </div>
+   <div id="costs-list">
+    <div class="sectionhead"><h3>Per categoria</h3></div>
+  <div class="tfp" data-scope="costs"></div>
+  <div class="card" id="cost-summary" style="margin-top:10px"></div>
+  <div class="sectionhead"><h3>Storico costi</h3></div>
+      <div class="list" id="manut-costo-items"></div>
+      <div class="hint">Ogni costo ha categoria, data, km e importo, e si può ripartire su più mesi. È sempre modificabile e cancellabile, e concorre ai totali in Dashboard.</div>
+   </div>
+   <div id="manut-costo-form" class="card" style="display:none">
+   <h2 id="mc-title">Nuovo costo</h2>
+   <div class="frombox" id="mc-from" style="display:none"></div>
+   <div class="catgrid" id="mc-cats"><button type="button" class="catbtn" data-c="assicurazione" style="--cc:#4db3ff" onclick="pickCostCat('assicurazione')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Assicuraz.</span></button><button type="button" class="catbtn" data-c="bollo" style="--cc:#a78bfa" onclick="pickCostCat('bollo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/></svg><span>Bollo</span></button><button type="button" class="catbtn" data-c="revisione" style="--cc:#34d399" onclick="pickCostCat('revisione')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v13a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M9 14l2 2 4-4"/></svg><span>Revisione</span></button><button type="button" class="catbtn" data-c="ordinaria" style="--cc:#00e0ff" onclick="pickCostCat('ordinaria')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Manut. ordin.</span></button><button type="button" class="catbtn" data-c="straordinaria" style="--cc:#ff2436" onclick="pickCostCat('straordinaria')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.01"/></svg><span>Manut. straord.</span></button><button type="button" class="catbtn" data-c="pneumatici" style="--cc:#ff8a3d" onclick="pickCostCat('pneumatici')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg><span>Pneumatici</span></button><button type="button" class="catbtn" data-c="lavaggio" style="--cc:#60a5fa" onclick="pickCostCat('lavaggio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Lavaggio</span></button><button type="button" class="catbtn" data-c="estetica" style="--cc:#f472b6" onclick="pickCostCat('estetica')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><span>Estetica</span></button><button type="button" class="catbtn" data-c="parcheggio" style="--cc:#fbbf24" onclick="pickCostCat('parcheggio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span>Parcheggio</span></button><button type="button" class="catbtn" data-c="multe" style="--cc:#fb7185" onclick="pickCostCat('multe')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Multe</span></button><button type="button" class="catbtn" data-c="accessori" style="--cc:#a3e635" onclick="pickCostCat('accessori')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Accessori</span></button><button type="button" class="catbtn" data-c="altro" style="--cc:#8791a0" onclick="pickCostCat('altro')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg><span>Altro</span></button></div>
+   <label>Descrizione (facoltativa)</label><input type="text" id="mc-desc" placeholder="es. Tagliando completo">
+   <div class="formgrid">
+    <div><label>Data</label><input type="date" id="mc-date" onchange="renderCostRip()"></div>
+    <div><label>Km</label><input type="text" inputmode="numeric" id="mc-km" placeholder="es. 128450" oninput="sanitizeDecimal(this)"></div>
+    <div class="full"><label>Importo €</label><input type="text" inputmode="decimal" id="mc-importo" placeholder="es. 180,00" oninput="sanitizeDecimal(this);renderCostRip()"></div>
+   </div>
+   <button type="button" class="ripbtn" id="mc-rip-toggle" onclick="toggleRipartisci()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h8"/></svg>Ripartisci costo<span class="rsw"></span></button>
+   <div id="mc-rip-opts" style="display:none">
+    <div class="segtipo" id="mc-rip-seg" style="margin:0"><button type="button" data-v="6" onclick="pickRipMonths('6')">6 mesi</button><button type="button" data-v="12" onclick="pickRipMonths('12')">12 mesi</button><button type="button" data-v="24" onclick="pickRipMonths('24')">24 mesi</button><button type="button" data-v="custom" onclick="pickRipMonths('custom')">Altro</button></div>
+    <input type="text" inputmode="numeric" id="mc-rip-custom" placeholder="Quanti mesi? (da 2 a 120)" style="display:none;margin-top:8px" oninput="sanitizeInt(this);renderCostRip()">
+    <div class="hint" id="mc-rip-hint" style="margin:8px 2px 0"></div>
+   </div>
+   <div class="btnrow">
+    <button class="btn ghost" onclick="cancelCosto()">Annulla</button>
+    <button class="btn" onclick="saveManutCosto()">Salva costo</button>
+   </div>
+  </div>
+  </div>
+  <div id="costs-prom" class="subscreen">
+   <div id="prom-list">
+    <button class="cta primary" style="width:100%;margin-bottom:14px;border:0;border-radius:15px;padding:14px 10px;color:#fff;text-align:left;background:linear-gradient(135deg,var(--cyan-deep),#083a47)" onclick="openNewSched()">
+     <span style="font-family:var(--font-display);font-weight:700;font-size:calc(13.5px*var(--fs,1));display:block">＋ NUOVO PROMEMORIA</span><span style="font-size:calc(10px*var(--fs,1));opacity:.85;display:block;margin-top:3px">Una spesa o un intervento da fare: assicurazione, bollo, tagliando…</span>
+    </button>
+    <div class="list" id="manut-scad-items"></div>
+    <div class="hint">Quando un promemoria arriva a scadenza, <b>Registra costo</b> lo trasforma nel costo reale, con categoria e ripartizione.</div>
+   </div>
+   <div id="manut-scad-form" class="card" style="display:none">
+   <h2 id="ms-title">Nuovo promemoria</h2>
+   <div class="catgrid" id="ms-cats"><button type="button" class="catbtn" data-c="assicurazione" style="--cc:#4db3ff" onclick="pickSchedCat('assicurazione')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Assicuraz.</span></button><button type="button" class="catbtn" data-c="bollo" style="--cc:#a78bfa" onclick="pickSchedCat('bollo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 16h6"/></svg><span>Bollo</span></button><button type="button" class="catbtn" data-c="revisione" style="--cc:#34d399" onclick="pickSchedCat('revisione')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M8 5.5H6.5A1.5 1.5 0 0 0 5 7v13a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7a1.5 1.5 0 0 0-1.5-1.5H16"/><path d="M9 14l2 2 4-4"/></svg><span>Revisione</span></button><button type="button" class="catbtn" data-c="ordinaria" style="--cc:#00e0ff" onclick="pickSchedCat('ordinaria')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Manut. ordin.</span></button><button type="button" class="catbtn" data-c="straordinaria" style="--cc:#ff2436" onclick="pickSchedCat('straordinaria')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.01"/></svg><span>Manut. straord.</span></button><button type="button" class="catbtn" data-c="pneumatici" style="--cc:#ff8a3d" onclick="pickSchedCat('pneumatici')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg><span>Pneumatici</span></button><button type="button" class="catbtn" data-c="lavaggio" style="--cc:#60a5fa" onclick="pickSchedCat('lavaggio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg><span>Lavaggio</span></button><button type="button" class="catbtn" data-c="estetica" style="--cc:#f472b6" onclick="pickSchedCat('estetica')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg><span>Estetica</span></button><button type="button" class="catbtn" data-c="parcheggio" style="--cc:#fbbf24" onclick="pickSchedCat('parcheggio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/></svg><span>Parcheggio</span></button><button type="button" class="catbtn" data-c="multe" style="--cc:#fb7185" onclick="pickSchedCat('multe')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Multe</span></button><button type="button" class="catbtn" data-c="accessori" style="--cc:#a3e635" onclick="pickSchedCat('accessori')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Accessori</span></button><button type="button" class="catbtn" data-c="altro" style="--cc:#8791a0" onclick="pickSchedCat('altro')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg><span>Altro</span></button></div>
+   <label>Descrizione (facoltativa)</label><input type="text" id="ms-desc" placeholder="es. Tagliando olio">
+   <div class="formgrid">
+    <div><label>Data prevista</label><input type="date" id="ms-date" data-optional></div>
+    <div><label>Km previsti</label><input type="text" inputmode="numeric" id="ms-km" placeholder="es. 130000" oninput="sanitizeDecimal(this)"></div>
+    <div class="full"><label>Importo previsto € (facoltativo)</label><input type="text" inputmode="decimal" id="ms-importo" placeholder="es. 350,00" oninput="sanitizeDecimal(this)"></div>
+   </div>
+   <label>Si ripete ogni</label>
+   <div class="segtipo" id="ms-rip-seg" style="margin:0"><button type="button" data-v="0" onclick="pickSchedRip('0')">Mai</button><button type="button" data-v="6" onclick="pickSchedRip('6')">6 mesi</button><button type="button" data-v="12" onclick="pickSchedRip('12')">12 mesi</button><button type="button" data-v="24" onclick="pickSchedRip('24')">24 mesi</button></div>
+   <div class="hint" style="margin:8px 2px">Indica la data, i km o entrambi: ti avviso per quello che scade prima. Quando arriva il momento tocca <b>Registra costo</b>: il promemoria diventa il costo reale, che puoi ripartire, e se si ripete ne creo subito uno nuovo.</div>
+   <div class="btnrow">
+    <button class="btn ghost" onclick="cancelSched()">Annulla</button>
+    <button class="btn" onclick="saveScadenza()">Salva promemoria</button>
+   </div>
+  </div>
+  </div>
+ </div>
 
 <!-- ============ STATISTICHE ============ -->
 <div id="s-stats" class="screen">
@@ -1014,7 +1058,7 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
       <div class="kpi c-green statchart on" id="kpi-g-rif-costokm"><div class="v">—<small>/km</small></div><div class="l">Carburante €/km</div></div>
       <div class="subnote" id="rif-note" style="grid-column:1/-1;display:none"></div>
     </div>
-    <div class="subnote">💡 Rifornimenti e costi di manutenzione contano nel totale se la loro data ricade nel periodo selezionato. Attenzione: una spesa annuale (es. l'assicurazione) pesa per intero solo nel periodo in cui l'hai registrata — non è ancora ripartita su base giornaliera.</div>
+    <div class="subnote">💡 La spesa totale conta ciò che hai pagato nel periodo. Il costo al km usa invece il carburante e i costi gestione di competenza: quelli che hai ripartito su più mesi (es. l'assicurazione) pesano solo per la quota dei mesi che ricadono nel periodo.</div>
   </div>
  
 
@@ -1092,8 +1136,8 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
   <div class="card" style="padding:10px 12px">
     <div class="settingsrow" onclick="exportCsv('trips')"><span class="l">Viaggi</span><span class="r">›</span></div>
     <div class="settingsrow" onclick="exportCsv('fuels')"><span class="l">Rifornimenti</span><span class="r">›</span></div>
-    <div class="settingsrow" onclick="exportCsv('maintCosts')"><span class="l">Costi di manutenzione</span><span class="r">›</span></div>
-    <div class="settingsrow" onclick="exportCsv('maintSched')"><span class="l">Scadenze</span><span class="r">›</span></div>
+    <div class="settingsrow" onclick="exportCsv('maintCosts')"><span class="l">Costi gestione</span><span class="r">›</span></div>
+    <div class="settingsrow" onclick="exportCsv('maintSched')"><span class="l">Promemoria</span><span class="r">›</span></div>
     <div class="settingsrow" onclick="exportCsv('kmReadings')"><span class="l">Letture contachilometri</span><span class="r">›</span></div>
     <div class="hint" style="margin:10px 2px 2px">I file usano il punto e virgola e la virgola decimale: si aprono direttamente in Excel o Fogli Google in italiano.</div>
   </div>
@@ -1109,10 +1153,10 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
         <option value="0">Mai</option><option value="1">Ogni giorno</option><option value="3">Ogni 3 giorni</option><option value="7">Ogni 7 giorni</option><option value="14">Ogni 14 giorni</option><option value="30">Ogni 30 giorni</option><option value="60">Ogni 60 giorni</option><option value="custom">Personalizzato…</option>
       </select>
     </div>
-    <div class="settingsrow" style="cursor:default"><span class="l">Preavviso scadenze (giorni)</span><input type="number" id="mw-days" min="0" max="365" inputmode="numeric" style="width:90px" onchange="setMaintWarn('days',this.value)"></div>
-    <div class="settingsrow" style="cursor:default"><span class="l">Preavviso scadenze (km)</span><input type="number" id="mw-km" min="0" max="50000" step="100" inputmode="numeric" style="width:90px" onchange="setMaintWarn('km',this.value)"></div>
+    <div class="settingsrow" style="cursor:default"><span class="l">Preavviso promemoria (giorni)</span><input type="number" id="mw-days" min="0" max="365" inputmode="numeric" style="width:90px" onchange="setMaintWarn('days',this.value)"></div>
+    <div class="settingsrow" style="cursor:default"><span class="l">Preavviso promemoria (km)</span><input type="number" id="mw-km" min="0" max="50000" step="100" inputmode="numeric" style="width:90px" onchange="setMaintWarn('km',this.value)"></div>
     <div class="settingsrow" id="bk-custom-row" style="display:none;cursor:default"><span class="l">Ogni quanti giorni</span><input type="number" id="bk-custom" min="1" max="365" inputmode="numeric" style="width:90px" onchange="setBackupCustom(this.value)"></div>
-    <div class="settingsrow" onclick="showToast('Drive Telemetry Master (DTM) — v2.27')"><span class="l">Informazioni app</span><span class="r">DTM v2.27 ›</span></div>
+    <div class="settingsrow" onclick="showToast('Drive Telemetry Master (DTM) — v2.29')"><span class="l">Informazioni app</span><span class="r">DTM v2.29 ›</span></div>
   </div>
 
   <div class="sectionhead"><h3>Gestione dati</h3></div>
@@ -1158,7 +1202,7 @@ input:focus,select.formsel:focus,textarea:focus{border-color:var(--cyan);box-sha
   <button data-id="s-trips" onclick="showScreen(this,'s-trips')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Viaggi</button>
   <button data-id="s-fuel" onclick="showScreen(this,'s-fuel')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9v18H6z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-3 0v-4"/><path d="M9 7h3"/></svg>Rifor.</button>
   <button data-id="s-drive" onclick="showScreen(this,'s-drive')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-4"/><path d="M12 5V3"/></svg>Drive</button>
-  <button data-id="s-routes" onclick="showScreen(this,'s-routes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Perc.</button>
+  <button data-id="s-costs" onclick="showScreen(this,'s-costs')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l2-3h12v3"/><circle cx="16.5" cy="13.5" r="1.3"/></svg>Costi</button>
   <button data-id="s-stats" onclick="showScreen(this,'s-stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M11 20V4"/><path d="M18 20v-7"/></svg>Stats</button>
   <button data-id="s-more" onclick="showScreen(this,'s-more')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V19.6a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3.4a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9.5a1.7 1.7 0 0 0 1-1.55V3.4a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9.5a1.7 1.7 0 0 0 1.55 1h.09a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg>Altro</button>
 </div></nav>
@@ -1301,8 +1345,8 @@ function emptyItem(icon,msg){
 }
 function dnaMeta(dna){
   if(dna==='sport') return {bg:'rgba(255,36,54,.15)', fg:'var(--red)', label:'SPORT'};
-  if(dna==='economy') return {bg:'rgba(34,224,160,.15)', fg:'var(--green)', label:'ECONOMY'};
-  return {bg:'rgba(0,224,255,.15)', fg:'var(--cyan)', label:'STANDARD'};
+  if(dna==='economy') return {bg:'rgba(59,130,246,.2)', fg:'#6aa5ff', label:'ALL WEATHER'};
+  return {bg:'rgba(255,255,255,.12)', fg:'#f2f5f8', label:'NORMAL'};
 }
 function setKpiHtml(id, html){
   const el = document.querySelector('#'+id+' .v');
@@ -1344,8 +1388,14 @@ function goNewFuel(){
   openNewFuel();
 }
 function goManutenzione(){
-  showScreen(document.querySelector('.nav button[data-id=s-drive]'),'s-drive');
-  showCarTab(document.getElementById('drive-tab-manut'),'car-manut');
+  showScreen(document.querySelector('.nav button[data-id=s-costs]'),'s-costs');
+  showCostsTab(document.getElementById('costs-tab-prom'),'costs-prom');
+}
+function showCostsTab(btn,id){
+  btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#s-costs .subscreen').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
 }
 function goStats(){ showScreen(document.querySelector('.nav button[data-id=s-stats]'),'s-stats'); }
 
@@ -1500,13 +1550,13 @@ function tripCostKm(t){ return t.km>0 && t.totalCost>0 ? t.totalCost/t.km : 0; }
 function costKmTxt(v){ return v.toFixed(3).replace('.',','); }
 const CMP = {
   trips:{edit:'editTrip', del:'removeTrip', sort:(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || (b.id-a.id),
-    cols:[{h:'Data',v:t=>shortDate(t.date)},{h:'↔',v:t=>dirArrow(tripDirOf(t))},{h:'Percorso',l:1,v:t=>t.route?esc(t.route):'—',ell:1},{h:'Km',v:t=>numIt(t.km)},{h:'Tempo',v:t=>fmtDurShort(t.durata)},{h:'km/h',v:t=>{const v=tripSpeed(t);return v>0?numIt(Math.round(v)):'—';}},{h:'€',v:t=>n2(t.totalCost)},{h:'€/km',v:t=>{const v=tripCostKm(t);return v>0?costKmTxt(v):'—';}},{h:'l/100',v:t=>t.consumo>0?n1(t.consumo):'—'},{h:'Pedag.',v:t=>t.pedaggio>0?n2(t.pedaggio):'—'},{h:'Stile',v:t=>dnaMeta(t.dna).label},{h:'Traff.',v:t=>t.traffico>0?t.traffico+'/5':'—'},{h:'Meteo',v:t=>METEO_LABEL[t.meteo]||'—'}],
+    cols:[{h:'Data',v:t=>shortDate(t.date)},{h:'↔',v:t=>dirArrow(tripDirOf(t))},{h:'Percorso',l:1,v:t=>t.route?esc(t.route):'—',ell:1},{h:'Km',v:t=>numIt(t.km)},{h:'Tempo',v:t=>fmtDurShort(t.durata)},{h:'km/h',v:t=>{const v=tripSpeed(t);return v>0?numIt(Math.round(v)):'—';}},{h:'€',v:t=>n2(t.totalCost)},{h:'€/km',v:t=>{const v=tripCostKm(t);return v>0?costKmTxt(v):'—';}},{h:'l/100',v:t=>t.consumo>0?n1(t.consumo):'—'},{h:'Pedag.',v:t=>t.pedaggio>0?n2(t.pedaggio):'—'},{h:'DNA',v:t=>dnaMeta(t.dna).label},{h:'Traff.',v:t=>t.traffico>0?t.traffico+'/5':'—'},{h:'Meteo',v:t=>METEO_LABEL[t.meteo]||'—'}],
     detail:t=>{
       const dna=dnaMeta(t.dna), dir=tripDirOf(t), L=[];
       L.push((t.route?'<b>'+esc(t.route)+'</b>':'<b>Viaggio manuale</b>')+(dir?' · '+dir:'')+' · '+esc(t.dateDisp||t.date));
       const a=[numIt(t.km)+' km']; if(t.durata>0)a.push(fmtDur(t.durata)); const sp=tripSpeed(t); if(sp>0)a.push(numIt(Math.round(sp))+' km/h medi'); L.push(a.join(' · '));
       const c=[]; if(t.fuelCost>0)c.push('carburante '+euro(t.fuelCost)); if(t.pedaggio>0)c.push('pedaggio '+euro(t.pedaggio)); c.push('totale <b>'+euro(t.totalCost)+'</b>'); const ck=tripCostKm(t); if(ck>0)c.push(costKmTxt(ck)+' €/km'); L.push(c.join(' · '));
-      const d=['stile '+dna.label.toLowerCase()]; if(t.consumo>0)d.push(n1(t.consumo)+' l/100'); if(t.traffico>0)d.push('traffico '+t.traffico+'/5'); if(t.acLevel>0)d.push('A/C '+t.acLevel+'/3'); if(t.finestrini)d.push('finestrini aperti'); if(METEO_LABEL[t.meteo])d.push('meteo '+METEO_LABEL[t.meteo].toLowerCase()); if(t.temp)d.push(numIt(t.temp)+'°C'); L.push(d.join(' · '));
+      const d=['modalità '+dna.label.toLowerCase()]; if(t.consumo>0)d.push(n1(t.consumo)+' l/100'); if(t.traffico>0)d.push('traffico '+t.traffico+'/5'); if(t.acLevel>0)d.push('A/C '+t.acLevel+'/3'); if(t.finestrini)d.push('finestrini aperti'); if(METEO_LABEL[t.meteo])d.push('meteo '+METEO_LABEL[t.meteo].toLowerCase()); if(t.temp)d.push(numIt(t.temp)+'°C'); L.push(d.join(' · '));
       return L.join('<br>')+(t.note?'<br><i>'+esc(t.note)+'</i>':'');
     }},
   fuels:{edit:'editFuel', del:'removeFuel', sort:(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || (b.id-a.id),
@@ -1518,12 +1568,12 @@ const CMP = {
   regen:{edit:'editRegen', del:'removeRegen', sort:(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || (b.id-a.id),
     cols:[{h:'Data',v:r=>shortDate(r.date)},{h:'Km',v:r=>numIt(r.km)},{h:'Dopo km',v:r=>{const i=regenInterval(r);return i?numIt(Math.round(i.km)):'—';}},{h:'Giorni',v:r=>{const i=regenInterval(r);return i?i.days:'—';}}],
     detail:r=>{const i=regenInterval(r);return 'Rigenerazione del '+esc(r.dateDisp)+' a '+numIt(r.km)+' km'+(i?' · '+numIt(Math.round(i.km))+' km e '+i.days+' giorni dopo la precedente':' · prima registrata');}},
-  scad:{edit:'editSched', del:'removeSched', done:'completeSched',
-    cols:[{h:'Scadenza',l:1,v:s=>esc(s.desc),ell:1},{h:'Stato',v:s=>{const l=SCHED_LABEL[schedStatus(s).level];return '<span class="status '+l[0]+'">'+l[1]+'</span>';}},{h:'Data',v:s=>s.date?shortDate(s.date):'—'},{h:'Km',v:s=>s.km>0?numIt(s.km):'—'}],
-    detail:s=>schedMeta(s)},
+  scad:{edit:'editSched', del:'removeSched', done:'convertSched', doneLabel:'Registra costo',
+    cols:[{h:'Promemoria',l:1,v:s=>esc(s.desc),ell:1},{h:'Cat.',v:s=>'<span style="color:'+catOf(schedCat(s)).c+'">'+catOf(schedCat(s)).s+'</span>'},{h:'Stato',v:s=>{const l=SCHED_LABEL[schedStatus(s).level];return '<span class="status '+l[0]+'">'+l[1]+'</span>';}},{h:'Data',v:s=>s.date?shortDate(s.date):'—'},{h:'€',v:s=>s.importo>0?n2(s.importo):'—'},{h:'Km',v:s=>s.km>0?numIt(s.km):'—'}],
+    detail:s=>'<b>'+esc(s.desc)+'</b> · '+catOf(schedCat(s)).n+(s.importo>0?' · '+euro(s.importo)+' previsti':'')+'<br>'+schedMeta(s)},
   costs:{edit:'editCosto', del:'removeCosto', sort:(a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || (b.id-a.id),
-    cols:[{h:'Data',v:c=>shortDate(c.date)},{h:'Intervento',l:1,v:c=>esc(c.desc),ell:1},{h:'Km',v:c=>c.km>0?numIt(c.km):'—'},{h:'€',v:c=>n2(c.importo)}],
-    detail:c=>'<b>'+esc(c.desc)+'</b> · '+euro(c.importo)+' · '+esc(c.dateDisp)+(c.km?' · '+numIt(c.km)+' km':'')},
+    cols:[{h:'Data',v:c=>shortDate(c.date)},{h:'Categoria',v:c=>'<span style="color:'+catOf(c.cat).c+'">'+catOf(c.cat).s+'</span>'},{h:'Descrizione',l:1,v:c=>esc(c.desc),ell:1},{h:'€',v:c=>n2(c.importo)},{h:'Mesi',v:c=>c.mesi>0?c.mesi:'—'},{h:'Km',v:c=>c.km>0?numIt(c.km):'—'}],
+    detail:c=>'<b>'+esc(c.desc)+'</b> · '+catOf(c.cat).n+' · '+euro(c.importo)+(c.mesi>0?' · ripartito su '+c.mesi+' mesi ('+euro(c.importo/c.mesi)+'/mese)':'')+' · '+esc(c.dateDisp)+(c.km?' · '+numIt(c.km)+' km':'')},
   routes:{edit:'editRoute', del:'removeRoute',
     cols:[{h:'Percorso',l:1,v:r=>esc(r.nome),ell:1},{h:'↔',v:r=>dirArrow(r.tipo==='ritorno'?'ritorno':'andata')},{h:'Km',v:r=>numIt(r.km)},{h:'Pedaggio',v:r=>n2(r.pedaggio)}],
     detail:r=>'<b>'+esc(r.nome)+'</b> · '+(r.tipo==='ritorno'?'ritorno':'andata')+' · '+numIt(r.km)+' km · pedaggio '+euro(r.pedaggio)},
@@ -1533,7 +1583,7 @@ const CMP = {
 };
 function cmpActions(key, r){
   const sp = CMP[key];
-  return '<div class="cmpbtns">'+(sp.done?'<button class="btn small" onclick="'+sp.done+'('+r.id+')">Fatta</button>':'')+'<button class="btn small" onclick="'+sp.edit+'('+r.id+')">Modifica</button><button class="btn ghost small" style="color:#ff6870;border-color:#4a1d21" onclick="'+sp.del+'('+r.id+')">Elimina</button></div>';
+  return '<div class="cmpbtns">'+(sp.done?'<button class="btn small" onclick="'+sp.done+'('+r.id+')">'+(sp.doneLabel||'Fatta')+'</button>':'')+'<button class="btn small" onclick="'+sp.edit+'('+r.id+')">Modifica</button><button class="btn ghost small" style="color:#ff6870;border-color:#4a1d21" onclick="'+sp.del+'('+r.id+')">Elimina</button></div>';
 }
 function cmpTable(key, list){
   const sp = CMP[key];
@@ -2444,8 +2494,8 @@ async function saveDriverDna(dna){
   try{
     await dbPut('driver', record);
     state.driver = record;
-    showToast('Stile di guida preferito aggiornato');
-  }catch(e){ showToast('Errore nel salvataggio dello stile di guida'); }
+    showToast('Modalità di guida preferita aggiornata');
+  }catch(e){ showToast('Errore nel salvataggio della modalità di guida'); }
 }
 function openDriverForm(){
   document.getElementById('df-nome').value = (state.driver && state.driver.nome) || '';
@@ -2596,14 +2646,18 @@ function schedSorted(){
   }).map(x=>x.s);
 }
 function schedRow(s){
-  return '<div class="item"><div class="itemtop">'+
-    '<div><div class="itemtitle">'+esc(s.desc)+' '+schedBadge(s)+'</div><div class="meta">'+schedMeta(s)+'</div></div>'+
-    '<div class="actions"><div class="iconbtn" title="Fatta" onclick="completeSched('+s.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="iconbtn" onclick="editSched('+s.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><div class="iconbtn danger" onclick="removeSched('+s.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></div></div>'+
-  '</div></div>';
+  const cat = catOf(schedCat(s)), late = schedStatus(s).level !== 'ok';
+  return '<div class="item" style="border-left:4px solid '+cat.c+'"><div class="itemtop">'+
+    '<div style="min-width:0"><div class="itemtitle"><span class="catline">'+catIcon(cat.k, 17)+'<span>'+esc(s.desc)+'</span></span> '+schedBadge(s)+'</div>'+
+    '<div class="meta">'+(s.importo > 0 ? '<b style="color:#fff">'+euro(s.importo)+'</b> previsti<br>' : '')+schedMeta(s)+'</div>'+
+    '<div class="schedact"><button class="btn small'+(late ? ' amber' : ' ghost')+'" onclick="convertSched('+s.id+')">Registra costo</button></div></div>'+
+    '<div class="actions"><div class="iconbtn" onclick="editSched('+s.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>'+
+    '<div class="iconbtn danger" onclick="removeSched('+s.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></div>'+
+  '</div></div></div>';
 }
 function costRow(c){
   return '<div class="item"><div class="itemtop">'+
-    '<div><div class="itemtitle">'+euro(c.importo)+' — '+esc(c.desc)+'</div><div class="meta">'+c.dateDisp+(c.km?' · '+numIt(c.km)+' km':'')+'</div></div>'+
+    '<div><div class="itemtitle">'+euro(c.importo)+' — '+esc(c.desc)+'</div><div class="meta">'+costMetaHtml(c)+'</div></div>'+
     '<div class="actions"><div class="iconbtn" onclick="editCosto('+c.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div><div class="iconbtn danger" onclick="removeCosto('+c.id+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></div></div>'+
   '</div></div>';
 }
@@ -2614,43 +2668,71 @@ function renderManut(){
   schedEl.innerHTML = state.maintSched.length ? cmpListOrHtml('scad', schedSorted(), schedRow) : emptyItem('<svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px"><path d="M14.5 3.5a3 3 0 0 0-4 4L4 14l2 2 6.5-6.5a3 3 0 0 0 4-4z"/><path d="M15 9l4 4-2 2-4-4"/></svg>','Nessuna scadenza registrata.');
   costEl.innerHTML = state.maintCosts.length ? cmpListOrHtml('costs', state.maintCosts, costRow) : emptyItem('<svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px"><circle cx="12" cy="12" r="9"/><path d="M9 10h4M9 14h4M15 8a4 4 0 0 0 0 8"/></svg>','Nessun costo registrato.');
   document.getElementById('agg-manut-cost').textContent = euro(state.maintCosts.reduce((s,c)=>s+c.importo,0));
+  renderCostSummary();
+  const urgent = state.maintSched.filter(x=>schedStatus(x).level !== 'ok').length;
+  const pt = document.getElementById('costs-tab-prom'); if(pt) pt.textContent = 'Promemoria'+(urgent ? ' · '+urgent : '');
   renderDashPromemoria();
 }
 let editingSchedId = null;
 let editingCostoId = null;
-function completeSched(id){
-  const s = state.maintSched.find(x=>x.id===id);
-  if(!s) return;
-  const nextD = (s.ripeti>0 && s.date) ? nextDue(s.date, s.ripeti) : null;
-  showConfirm('Segnare "'+s.desc+'" come fatta? La scadenza verrà rimossa dall\'elenco'+(nextD ? ' e ne verrà creata una nuova per il '+fmtDateDisp(nextD) : '')+'. Subito dopo potrai registrare il costo dell\'intervento.', async function(){
-    try{
-      await dbDelete('maintSched', id);
-      state.maintSched = state.maintSched.filter(x=>x.id!==id);
-      if(nextD){
-        const nr = {desc:s.desc, tipo:s.tipo||'', ripeti:s.ripeti, date:nextD, dateDisp:fmtDateDisp(nextD), km:0};
-        nr.id = await dbAdd('maintSched', nr);
-        state.maintSched.unshift(nr);
-      }
-    }catch(e){ showToast('Errore durante la chiusura della scadenza'); return; }
+let costFromSchedId = null;
+/* un promemoria si trasforma nel costo reale: apre il modulo costo già compilato; il promemoria si chiude solo quando il costo è salvato */
+function convertSched(id){
+  const sc = state.maintSched.find(x=>x.id===id);
+  if(!sc) return;
+  showCostsTab(document.getElementById('costs-tab-costi'), 'costs-costi');
+  editingCostoId = null;
+  resetCostForm();
+  toggleSection('costs-list','manut-costo-form',true);
+  costFromSchedId = id;
+  costCatSel = schedCat(sc);
+  document.getElementById('mc-desc').value = sc.desc;
+  document.getElementById('mc-importo').value = sc.importo > 0 ? sc.importo.toFixed(2).replace('.',',') : '';
+  document.getElementById('mc-date').value = todayISO();
+  const cur = currentKm(), km = cur || sc.km || '';
+  document.getElementById('mc-km').value = km ? String(km).replace('.',',') : '';
+  if(sc.ripeti > 0){
+    const std = [6,12,24].indexOf(sc.ripeti) >= 0;
+    costRip = {on:true, months: std ? sc.ripeti : 12, custom: !std};
+    if(!std) document.getElementById('mc-rip-custom').value = String(sc.ripeti);
+  }
+  renderCostForm();
+  const nextD = (sc.ripeti > 0 && sc.date) ? nextDue(sc.date, sc.ripeti) : null;
+  const box = document.getElementById('mc-from');
+  box.style.display = 'flex';
+  box.innerHTML = '<span>Da promemoria: <b>'+esc(sc.desc)+'</b>. Salvando il costo il promemoria viene chiuso'+(nextD ? ' e ne creo uno nuovo per il <b>'+fmtDateDisp(nextD)+'</b>' : '')+'.</span><button type="button" class="btn small ghost" onclick="closeSchedNoCost()">Chiudi senza costo</button>';
+}
+/* chiude un promemoria e, se si ripete, crea il successivo (calcolato dalla data prevista) */
+async function finalizeSched(id, importoReale){
+  const sc = state.maintSched.find(x=>x.id===id);
+  if(!sc) return null;
+  const nextD = (sc.ripeti > 0 && sc.date) ? nextDue(sc.date, sc.ripeti) : null;
+  await dbDelete('maintSched', id);
+  state.maintSched = state.maintSched.filter(x=>x.id!==id);
+  if(!nextD) return null;
+  const nr = {desc:sc.desc, tipo:sc.tipo||'', cat:schedCat(sc), importo:(importoReale > 0 ? importoReale : (sc.importo || 0)), ripeti:sc.ripeti, date:nextD, dateDisp:fmtDateDisp(nextD), km:0};
+  nr.id = await dbAdd('maintSched', nr);
+  state.maintSched.unshift(nr);
+  return nr;
+}
+function closeSchedNoCost(){
+  const id = costFromSchedId, sc = state.maintSched.find(x=>x.id===id);
+  if(!sc) return;
+  const nextD = (sc.ripeti > 0 && sc.date) ? nextDue(sc.date, sc.ripeti) : null;
+  showConfirm('Chiudere "'+sc.desc+'" senza registrare un costo?'+(nextD ? ' Ne creo uno nuovo per il '+fmtDateDisp(nextD)+'.' : ''), async function(){
+    try{ await finalizeSched(id, 0); }catch(e){ showToast('Errore durante la chiusura del promemoria'); return; }
+    cancelCosto();
     renderManut();
-    editingCostoId = null;
-    toggleSection('manut-list','manut-costo-form',true);
-    document.getElementById('mc-desc').value = s.desc;
-    document.getElementById('mc-importo').value = '';
-    document.getElementById('mc-date').value = todayISO();
-    const cur = currentKm();
-    const km = cur || s.km || '';
-    document.getElementById('mc-km').value = km ? String(km).replace('.',',') : '';
-    showToast('Scadenza chiusa: indica l\'importo per registrare il costo, oppure Annulla');
+    showToast('Promemoria chiuso');
   });
 }
 function removeSched(id){
-  showConfirm('Eliminare questa scadenza?', async function(){
+  showConfirm('Eliminare questo promemoria?', async function(){
     try{
       await dbDelete('maintSched', id);
       state.maintSched = state.maintSched.filter(s=>s.id!==id);
       renderManut();
-      showToast('Scadenza eliminata');
+      showToast('Promemoria eliminato');
     }catch(e){ showToast('Errore durante la cancellazione'); }
   });
 }
@@ -2665,42 +2747,201 @@ function removeCosto(id){
     }catch(e){ showToast('Errore durante la cancellazione'); }
   });
 }
+const SCHED_REP = {assicurazione:12, bollo:12, revisione:24, ordinaria:12};
+let schedCatSel = '', schedRip = 0;
+/* promemoria vecchi senza categoria: la ricavo dal tipo */
+function schedCat(sc){
+  if(sc.cat) return catOf(sc.cat).k;
+  return ({assicurazione:'assicurazione', bollo:'bollo', revisione:'revisione', tagliando:'ordinaria'})[sc.tipo] || 'altro';
+}
+function pickSchedCat(k){
+  schedCatSel = k;
+  if(editingSchedId === null && schedRip === 0 && SCHED_REP[k]) schedRip = SCHED_REP[k];
+  renderSchedForm();
+}
+function pickSchedRip(v){ schedRip = Number(v); renderSchedForm(); }
+function renderSchedForm(){
+  document.querySelectorAll('#ms-cats .catbtn').forEach(b=>b.classList.toggle('on', b.getAttribute('data-c') === schedCatSel));
+  document.querySelectorAll('#ms-rip-seg button').forEach(b=>b.classList.toggle('on', Number(b.getAttribute('data-v')) === schedRip));
+}
+function resetSchedForm(){
+  document.getElementById('ms-desc').value = ''; document.getElementById('ms-km').value = ''; document.getElementById('ms-date').value = '';
+  document.getElementById('ms-importo').value = ''; document.getElementById('ms-title').textContent = 'Nuovo promemoria';
+  schedCatSel = ''; schedRip = 0;
+  renderSchedForm();
+}
+function openNewSched(){
+  editingSchedId = null;
+  resetSchedForm();
+  toggleSection('prom-list','manut-scad-form',true);
+}
+function cancelSched(){
+  editingSchedId = null;
+  resetSchedForm();
+  toggleSection('prom-list','manut-scad-form',false);
+}
 function editSched(id){
+  const sc = state.maintSched.find(x=>x.id===id);
+  if(!sc) return;
   editingSchedId = id;
-  const s = state.maintSched.find(x=>x.id===id);
-  if(!s) return;
-  document.getElementById('ms-desc').value = s.desc;
-  document.getElementById('ms-date').value = s.date || '';
-  document.getElementById('ms-km').value = s.km ? String(s.km).replace('.',',') : '';
-  document.getElementById('ms-tipo').value = s.tipo || '';
-  document.getElementById('ms-ripeti').value = String(s.ripeti || 0);
-  toggleSection('manut-list','manut-scad-form',true);
+  document.getElementById('ms-title').textContent = 'Modifica promemoria';
+  document.getElementById('ms-desc').value = sc.desc;
+  document.getElementById('ms-date').value = sc.date || '';
+  document.getElementById('ms-km').value = sc.km ? String(sc.km).replace('.',',') : '';
+  document.getElementById('ms-importo').value = sc.importo > 0 ? sc.importo.toFixed(2).replace('.',',') : '';
+  schedCatSel = schedCat(sc); schedRip = sc.ripeti || 0;
+  renderSchedForm();
+  toggleSection('prom-list','manut-scad-form',true);
+}
+const COST_CATS = [
+  {k:"assicurazione", n:"Assicurazione", s:"Assicuraz.", c:"#4db3ff", i:"<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>"},
+  {k:"bollo", n:"Bollo", s:"Bollo", c:"#a78bfa", i:"<path d=\"M7 3h8l4 4v14H7z\"/><path d=\"M15 3v4h4\"/><path d=\"M10 12h6M10 16h6\"/>"},
+  {k:"revisione", n:"Revisione", s:"Revisione", c:"#34d399", i:"<path d=\"M9 4h6v3H9z\"/><path d=\"M8 5.5H6.5A1.5 1.5 0 0 0 5 7v13a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7a1.5 1.5 0 0 0-1.5-1.5H16\"/><path d=\"M9 14l2 2 4-4\"/>"},
+  {k:"ordinaria", n:"Manutenzione ordinaria", s:"Manut. ordin.", c:"#00e0ff", i:"<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z\"/>"},
+  {k:"straordinaria", n:"Manutenzione straordinaria", s:"Manut. straord.", c:"#ff2436", i:"<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5\"/><path d=\"M12 18v.01\"/>"},
+  {k:"pneumatici", n:"Pneumatici", s:"Pneumatici", c:"#ff8a3d", i:"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><path d=\"M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21\"/>"},
+  {k:"lavaggio", n:"Lavaggio", s:"Lavaggio", c:"#60a5fa", i:"<path d=\"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z\"/>"},
+  {k:"estetica", n:"Estetica", s:"Estetica", c:"#f472b6", i:"<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 17v4M17 19h4\"/>"},
+  {k:"parcheggio", n:"Parcheggio e ZTL", s:"Parcheggio", c:"#fbbf24", i:"<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"3\"/><path d=\"M10 16V8h3a2.5 2.5 0 0 1 0 5h-3\"/>"},
+  {k:"multe", n:"Multe", s:"Multe", c:"#fb7185", i:"<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>"},
+  {k:"accessori", n:"Accessori e ricambi", s:"Accessori", c:"#a3e635", i:"<path d=\"M3 8l9-5 9 5v8l-9 5-9-5z\"/><path d=\"M3 8l9 5 9-5M12 13v8\"/>"},
+  {k:"altro", n:"Altro", s:"Altro", c:"#8791a0", i:"<circle cx=\"6\" cy=\"12\" r=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\"/><circle cx=\"18\" cy=\"12\" r=\"1.4\"/>"}
+];
+function catOf(k){ return COST_CATS.find(x=>x.k === k) || COST_CATS[COST_CATS.length-1]; }
+function costCat(c){ return catOf(c.cat).k; }   /* costi vecchi senza categoria: "Altro" */
+function catIcon(k, size){
+  const c = catOf(k), z = size || 18;
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="'+c.c+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="width:'+z+'px;height:'+z+'px;flex:none">'+c.i+'</svg>';
+}
+/* ---- ripartizione dei costi su più mesi (competenza) ---- */
+function dayNum(d){ return Math.round(Date.UTC(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)) / 86400000); }
+function addMonthsISO(d, n){
+  const y = +d.slice(0,4), m = +d.slice(5,7)-1, dd = +d.slice(8,10);
+  const t = new Date(y, m+n, dd);
+  if(t.getDate() !== dd) t.setDate(0);      /* es. 31 gennaio + 1 mese = fine febbraio */
+  return isoLocal(t);
+}
+function costSpan(c){
+  const n = Number(c.mesi) || 0;
+  if(n <= 0 || !c.date) return null;
+  return {a: dayNum(c.date), b: dayNum(addMonthsISO(c.date, n))};   /* b escluso */
+}
+/* costi gestione di competenza del periodo: i costi ripartiti contano per i giorni che ricadono nel periodo (fino a oggi) */
+function maintAccrual(range, filterFn){
+  const ra = dayNum(range.start), rb = Math.min(dayNum(range.end), dayNum(todayISO())) + 1;
+  return state.maintCosts.reduce((sum, c)=>{
+    if(filterFn && !filterFn(c)) return sum;
+    const sp = costSpan(c);
+    if(!sp) return sum + ((c.date >= range.start && c.date <= range.end) ? (c.importo || 0) : 0);
+    const ov = Math.max(0, Math.min(sp.b, rb) - Math.max(sp.a, ra));
+    return sum + (c.importo || 0) * ov / (sp.b - sp.a);
+  }, 0);
+}
+/* ---- modulo "Registra costo" ---- */
+let costCatSel = '';
+let costRip = {on:false, months:12, custom:false};
+function pickCostCat(k){ costCatSel = k; renderCostForm(); }
+function toggleRipartisci(){ costRip.on = !costRip.on; renderCostRip(); }
+function pickRipMonths(v){
+  if(v === 'custom'){ costRip.custom = true; }
+  else { costRip.custom = false; costRip.months = Number(v); }
+  renderCostRip();
+}
+function ripMonthsValue(){
+  if(!costRip.on) return 0;
+  return costRip.custom ? (parseInt(document.getElementById('mc-rip-custom').value, 10) || 0) : costRip.months;
+}
+function renderCostRip(){
+  const tg = document.getElementById('mc-rip-toggle');
+  if(!tg) return;
+  tg.classList.toggle('on', costRip.on);
+  document.getElementById('mc-rip-opts').style.display = costRip.on ? 'block' : 'none';
+  document.querySelectorAll('#mc-rip-seg button').forEach(b=>{
+    const v = b.getAttribute('data-v');
+    b.classList.toggle('on', costRip.custom ? v === 'custom' : Number(v) === costRip.months);
+  });
+  document.getElementById('mc-rip-custom').style.display = (costRip.on && costRip.custom) ? 'block' : 'none';
+  const hint = document.getElementById('mc-rip-hint'), n = ripMonthsValue(), imp = parseIt(document.getElementById('mc-importo').value);
+  const d = document.getElementById('mc-date').value || todayISO();
+  if(!costRip.on){ hint.textContent = ''; return; }
+  if(!(n >= 2 && n <= 120)){ hint.textContent = 'Indica da 2 a 120 mesi.'; return; }
+  hint.textContent = imp > 0
+    ? 'Quota di '+euro(imp/n)+' al mese per '+n+' mesi, dal '+fmtDateDisp(d)+' al '+fmtDateDisp(addMonthsISO(d, n))+'. Il totale pagato resta '+euro(imp)+' alla data del pagamento.'
+    : 'Dopo aver inserito l\'importo vedrai la quota mensile.';
+}
+function renderCostForm(){
+  document.querySelectorAll('#mc-cats .catbtn').forEach(b=>b.classList.toggle('on', b.getAttribute('data-c') === costCatSel));
+  renderCostRip();
+}
+function resetCostForm(){
+  document.getElementById('mc-desc').value = ''; document.getElementById('mc-km').value = ''; document.getElementById('mc-importo').value = '';
+  document.getElementById('mc-date').value = todayISO(); document.getElementById('mc-rip-custom').value = '';
+  document.getElementById('mc-title').textContent = 'Nuovo costo';
+  costFromSchedId = null;
+  const fb = document.getElementById('mc-from'); if(fb){ fb.style.display = 'none'; fb.innerHTML = ''; }
+  costCatSel = ''; costRip = {on:false, months:12, custom:false};
+  renderCostForm();
+}
+function openNewCosto(){
+  editingCostoId = null;
+  resetCostForm();
+  toggleSection('costs-list','manut-costo-form',true);
+}
+function cancelCosto(){
+  editingCostoId = null;
+  resetCostForm();
+  toggleSection('costs-list','manut-costo-form',false);
+}
+function costMetaHtml(c){
+  const cat = catOf(c.cat), n = Number(c.mesi) || 0;
+  return '<span class="catline">'+catIcon(cat.k, 15)+'<span style="color:'+cat.c+';font-weight:700">'+cat.n+'</span></span> · '+c.dateDisp+(c.km ? ' · '+numIt(c.km)+' km' : '')
+    + (n > 0 ? '<span class="ripbadge">ripartito su '+n+' mesi · '+euro(c.importo/n)+'/mese</span>' : '');
+}
+/* ---- riepilogo per categoria ---- */
+function renderCostSummary(){
+  const el = document.getElementById('cost-summary');
+  if(!el) return;
+  const range = listRanges.costs || computeRangeForLabel(tfpSel.costs);
+  const rows = COST_CATS.map(c=>({c:c, v:maintAccrual(range, x=>costCat(x) === c.k)})).filter(r=>r.v > 0.005).sort((a,b)=>b.v - a.v);
+  const tot = rows.reduce((a,r)=>a+r.v, 0);
+  if(!rows.length){ el.innerHTML = '<div class="fnone">Nessun costo di competenza nel periodo.</div>'; return; }
+  el.innerHTML = rows.map(r=>{
+    const p = r.v / tot * 100;
+    return '<div class="csrow"><div class="cst">'+catIcon(r.c.k, 18)+'<span>'+r.c.n+'</span><b>'+euro(r.v)+'</b><small>'+Math.round(p)+'%</small></div><div class="catbar"><i style="width:'+p.toFixed(1)+'%;background:'+r.c.c+'"></i></div></div>';
+  }).join('')+'<div class="csrow"><div class="cst"><span style="color:var(--muted)">Totale di competenza</span><b>'+euro(tot)+'</b></div></div><div class="hint" style="margin:6px 2px 0">I costi ripartiti contano solo per la quota dei mesi che ricadono nel periodo.</div>';
 }
 function editCosto(id){
-  editingCostoId = id;
   const c = state.maintCosts.find(x=>x.id===id);
   if(!c) return;
+  editingCostoId = id;
+  document.getElementById('mc-title').textContent = 'Modifica costo';
   document.getElementById('mc-desc').value = c.desc;
   document.getElementById('mc-date').value = c.date;
   document.getElementById('mc-km').value = c.km ? String(c.km).replace('.',',') : '';
   document.getElementById('mc-importo').value = c.importo.toFixed(2).replace('.',',');
-  toggleSection('manut-list','manut-costo-form',true);
+  costCatSel = costCat(c);
+  const n = Number(c.mesi) || 0;
+  costRip = {on:n > 0, months:12, custom:false};
+  if(n > 0){ if(n === 6 || n === 12 || n === 24) costRip.months = n; else { costRip.custom = true; document.getElementById('mc-rip-custom').value = String(n); } }
+  renderCostForm();
+  toggleSection('costs-list','manut-costo-form',true);
 }
 async function saveScadenza(){
-  const desc = document.getElementById('ms-desc').value.trim();
-  if(!desc){ showToast('Inserisci una descrizione'); return; }
+  if(!schedCatSel){ showToast('Scegli una categoria'); return; }
+  const desc = document.getElementById('ms-desc').value.trim() || catOf(schedCatSel).n;
   const date = document.getElementById('ms-date').value || '';
   const km = parseIt(document.getElementById('ms-km').value);
   if(!date && !km){ showToast('Indica una data, i km o entrambi'); return; }
-  const ripeti = parseInt(document.getElementById('ms-ripeti').value,10) || 0;
-  if(ripeti>0 && !date){ showToast('Per la ripetizione indica la data prevista'); return; }
-  const tipo = document.getElementById('ms-tipo').value || '';
-  const record = {desc, tipo, ripeti, date, dateDisp: fmtDateDisp(date), km};
+  const ripeti = schedRip || 0;
+  if(ripeti > 0 && !date){ showToast('Per la ripetizione indica la data prevista'); return; }
+  const importo = parseIt(document.getElementById('ms-importo').value) || 0;
+  const tipo = ['assicurazione','bollo','revisione'].indexOf(schedCatSel) >= 0 ? schedCatSel : (schedCatSel === 'ordinaria' ? 'tagliando' : '');
+  const record = {desc, tipo, cat: schedCatSel, importo, ripeti, date, dateDisp: fmtDateDisp(date), km};
   try{
     if(editingSchedId !== null){
       record.id = editingSchedId;
       await dbPut('maintSched', record);
-      const idx = state.maintSched.findIndex(s=>s.id===editingSchedId);
+      const idx = state.maintSched.findIndex(x=>x.id===editingSchedId);
       if(idx!==-1) state.maintSched[idx] = record; else state.maintSched.unshift(record);
     } else {
       const newId = await dbAdd('maintSched', record);
@@ -2708,23 +2949,25 @@ async function saveScadenza(){
       state.maintSched.unshift(record);
     }
   }catch(e){
-    showToast('Errore nel salvataggio della scadenza');
+    showToast('Errore nel salvataggio del promemoria');
     return;
   }
   editingSchedId = null;
   renderManut();
-  document.getElementById('ms-desc').value=''; document.getElementById('ms-km').value=''; document.getElementById('ms-date').value = '';
-  document.getElementById('ms-tipo').value=''; document.getElementById('ms-ripeti').value='0';
-  toggleSection('manut-list','manut-scad-form',false);
-  showToast('Scadenza salvata');
+  resetSchedForm();
+  toggleSection('prom-list','manut-scad-form',false);
+  showToast('Promemoria salvato');
 }
 async function saveManutCosto(){
   const importo = parseIt(document.getElementById('mc-importo').value);
   if(!importo){ showToast('Inserisci un importo valido'); return; }
-  const desc = document.getElementById('mc-desc').value.trim() || 'Intervento';
+  if(!costCatSel){ showToast('Scegli una categoria'); return; }
+  const mesi = ripMonthsValue();
+  if(costRip.on && !(mesi >= 2 && mesi <= 120)){ showToast('Indica in quanti mesi ripartire (da 2 a 120)'); return; }
+  const desc = document.getElementById('mc-desc').value.trim() || catOf(costCatSel).n;
   const date = document.getElementById('mc-date').value || todayISO();
   const km = parseIt(document.getElementById('mc-km').value);
-  const record = {desc, date, dateDisp: fmtDateDisp(date), km, importo};
+  const record = {desc, cat: costCatSel, mesi: mesi, date, dateDisp: fmtDateDisp(date), km, importo};
   try{
     if(editingCostoId !== null){
       record.id = editingCostoId;
@@ -2741,18 +2984,26 @@ async function saveManutCosto(){
     return;
   }
   editingCostoId = null;
+  let nota = '';
+  if(costFromSchedId !== null){
+    try{
+      const nr = await finalizeSched(costFromSchedId, importo);
+      nota = nr ? ' Promemoria chiuso, il prossimo è per il '+fmtDateDisp(nr.date)+'.' : ' Promemoria chiuso.';
+    }catch(e){ nota = ' Non sono riuscito a chiudere il promemoria.'; }
+    costFromSchedId = null;
+  }
   renderManut();
   recomputeDashboard();
-  document.getElementById('mc-desc').value=''; document.getElementById('mc-km').value=''; document.getElementById('mc-importo').value=''; document.getElementById('mc-date').value = todayISO();
-  toggleSection('manut-list','manut-costo-form',false);
-  showToast('Costo registrato correttamente');
+  resetCostForm();
+  toggleSection('costs-list','manut-costo-form',false);
+  showToast('Costo registrato correttamente.'+nota);
 }
 function renderDashPromemoria(){
   const el = document.getElementById('dash-promemoria-items');
   if(!el) return;
   el.innerHTML = state.maintSched.length ? schedSorted().slice(0,3).map(s=>
-    '<div class="item"><div class="itemtop">'+
-      '<div><div class="itemtitle">'+esc(s.desc)+'</div><div class="meta">'+schedMeta(s)+'</div></div>'+
+    '<div class="item" style="border-left:4px solid '+catOf(schedCat(s)).c+';cursor:pointer" onclick="goManutenzione()"><div class="itemtop">'+
+      '<div><div class="itemtitle"><span class="catline">'+catIcon(schedCat(s), 16)+'<span>'+esc(s.desc)+'</span></span></div><div class="meta">'+(s.importo > 0 ? euro(s.importo)+' previsti<br>' : '')+schedMeta(s)+'</div></div>'+
       schedBadge(s)+
     '</div></div>'
   ).join('') : emptyItem('<svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px"><path d="M14.5 3.5a3 3 0 0 0-4 4L4 14l2 2 6.5-6.5a3 3 0 0 0 4-4z"/><path d="M15 9l4 4-2 2-4-4"/></svg>','Nessuna scadenza registrata.');
@@ -2895,9 +3146,9 @@ function generalFigures(range){
   const speseTotali = speseFuel + tm.pedaggi + speseManut;
   const kmInt = kmInterp(range);
   const kmPeriodo = kmInt === null ? (tm.km>0 ? tm.km : null) : Math.max(kmInt, tm.km);
-  /* costo al km: carburante di COMPETENZA dei km del periodo (non gli acquisti del periodo) + pedaggi + manutenzione */
+  /* costo al km: carburante di COMPETENZA dei km del periodo + pedaggi + costi gestione di competenza (quelli ripartiti pesano per la quota del periodo) */
   const fuelComp = fuelCostInRange(range);
-  const costoPeriodo = (fuelComp === null ? speseFuel : fuelComp) + tm.pedaggi + speseManut;
+  const costoPeriodo = (fuelComp === null ? speseFuel : fuelComp) + tm.pedaggi + maintAccrual(range);
   return {kmPeriodo: kmPeriodo, speseTotali: speseTotali, consumoMedio: tm.consumo,
           costoKm: (kmPeriodo && kmPeriodo>0) ? costoPeriodo/kmPeriodo : 0};
 }
@@ -2953,12 +3204,11 @@ function renderAR(trips){
 /* ---- cosa fa salire il consumo (v2.25) ---- */
 const FAT_MIN = 3;
 const FATTORI = [
-  {t:'Meteo', c:'#4db3ff', ord:['Sole','Pioggia','Neve'], g:t=> t.meteo==='sole' ? 'Sole' : t.meteo==='pioggia' ? 'Pioggia' : t.meteo==='neve' ? 'Neve' : null},
-  {t:'Temperatura', c:'#ff8a3d', ord:['Freddo <10°','Mite 10–20°','Caldo >20°'], g:t=> !t.temp ? null : (t.temp < 10 ? 'Freddo <10°' : t.temp <= 20 ? 'Mite 10–20°' : 'Caldo >20°')},
+  {t:'Meteo', c:'#4db3ff', ord:['Sole','Pioggia'], g:t=> t.meteo==='sole' ? 'Sole' : t.meteo==='pioggia' ? 'Pioggia' : null},
   {t:'Aria condizionata', c:'var(--cyan)', ord:['Spenta','Livello 1','Livello 2','Livello 3'], g:t=> t.acLevel > 0 ? 'Livello '+t.acLevel : 'Spenta'},
   {t:'Finestrini', c:'var(--green)', ord:['Chiusi','Aperti'], g:t=> t.finestrini ? 'Aperti' : 'Chiusi'},
   {t:'Traffico', c:'var(--red)', ord:['Basso (1-2)','Medio (3)','Alto (4-5)'], g:t=> !t.traffico ? null : (t.traffico <= 2 ? 'Basso (1-2)' : t.traffico === 3 ? 'Medio (3)' : 'Alto (4-5)')},
-  {t:'Modalità di guida', c:'#a78bfa', ord:['Sport','Standard','Economy'], g:t=> ({sport:'Sport', standard:'Standard', economy:'Economy'})[t.dna] || null}
+  {t:'Modalità di guida', c:'#a78bfa', ord:['Sport','Normal','All Weather'], g:t=> ({sport:'Sport', standard:'Normal', economy:'All Weather'})[t.dna] || null}
 ];
 function renderFattori(trips){
   const el = document.getElementById('fat-block');
@@ -3032,11 +3282,10 @@ function renderPercorsi(trips){
   else h += anomalies.slice(0,6).map(a=>{
     const t = a.t, cond = [];
     if(METEO_LABEL[t.meteo]) cond.push(METEO_LABEL[t.meteo].toLowerCase());
-    if(t.temp) cond.push(numIt(t.temp)+'°C');
     if(t.traffico > 0) cond.push('traffico '+t.traffico+'/5');
     if(t.acLevel > 0) cond.push('A/C '+t.acLevel+'/3');
     if(t.finestrini) cond.push('finestrini aperti');
-    cond.push('stile '+dnaMeta(t.dna).label.toLowerCase());
+    cond.push('modalità '+dnaMeta(t.dna).label.toLowerCase());
     return '<div class="anom"><b>'+esc(t.dateDisp || t.date)+' · '+esc(t.route)+'</b> — <b>'+fmt(t.consumo)+' l/100</b> (+'+a.d.toFixed(0)+'% sul solito '+fmt(a.base)+')<small>'+cond.join(' · ')+'</small></div>';
   }).join('');
   el.innerHTML = h;
@@ -3397,7 +3646,7 @@ function odoDuplicate(date, km){
 /* ============================================================
    FILTRI PERIODO DELLE LISTE (rifornimenti, tutti i viaggi)
    ============================================================ */
-const listRanges = {fuel:null, fuelall:null, tripsall:null, stats:null};
+const listRanges = {fuel:null, fuelall:null, tripsall:null, stats:null, costs:null};
 function inListRange(scope, dateStr){
   const r = listRanges[scope];
   return !r || !dateStr || (dateStr >= r.start && dateStr <= r.end);
@@ -3406,6 +3655,7 @@ function renderListScope(scope){
   if(scope==='fuel' || scope==='fuelall') renderFuels();
   else if(scope==='tripsall') renderTrips();
   else if(scope==='stats'){ recomputeGeneralKpis(); renderCharts(); }
+  else if(scope==='costs') renderCostSummary();
 }
 const FUEL_EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px"><path d="M6 3h9v18H6z"/><path d="M15 8h2.5a1.5 1.5 0 0 1 1.5 1.5V17a1.5 1.5 0 0 1-3 0v-4"/><path d="M9 7h3"/></svg>';
 const TRIP_EMPTY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:26px;height:26px"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>';
@@ -3618,7 +3868,7 @@ function chartCosti(range){
   const man = state.maintCosts.filter(c=>inR(c.date)).reduce((a,c)=>a+(c.importo||0),0);
   const tot = carb+ped+man;
   if(tot <= 0) return chartEmpty('Nessun costo registrato nel periodo.');
-  const parts = [{n:'Carburante', v:carb, c:'var(--cyan)'},{n:'Pedaggi', v:ped, c:'var(--amber)'},{n:'Manutenzioni', v:man, c:'var(--red)'}];
+  const parts = [{n:'Carburante', v:carb, c:'var(--cyan)'},{n:'Pedaggi', v:ped, c:'var(--amber)'},{n:'Costi gestione', v:man, c:'var(--red)'}];
   let x = 0, g = '';
   parts.forEach(p=>{ const w = 304*p.v/tot; if(w>0){ g += '<rect x="'+(8+x).toFixed(1)+'" y="8" width="'+w.toFixed(1)+'" height="26" fill="'+p.c+'"/>'; x += w; } });
   const rows = parts.map(p=>'<div style="display:flex;justify-content:space-between;font-size:calc(12px*var(--fs,1));margin-top:6px"><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+p.c+';margin-right:7px"></span>'+p.n+'</span><span>'+euro(p.v)+' <span style="color:var(--muted)">· '+Math.round(p.v/tot*100)+'%</span></span></div>').join('');
@@ -3649,23 +3899,18 @@ function chartRiepilogo(range){
   let ckSum = 0, cs = 0;
   refuelSeries(range).forEach(f=>{ const prev = fuelPrevOf(f); const k = kmTratto(f, prev); if(prev && k>0){ cs += prev.spesa; ckSum += k; } });
   const costoKmCarb = ckSum>0 ? cs/ckSum : null;
-  const rd = sortedOdo();
-  let kmP = null;
-  if(rd.length>=2){
-    const a = Date.parse(range.start+'T00:00:00'), b = Date.parse(range.end+'T00:00:00');
-    kmP = Math.max(0, odoAt(rd,b) - odoAt(rd,a));
-  }
+  const gf = generalFigures(range), kmP = gf.kmPeriodo;
   if(!fuels.length && tot<=0) return chartEmpty('Nessun rifornimento o costo nel periodo selezionato.');
   const cells = [
     rsCell(consumo!==null ? fmt1(consumo)+' <small>l/100</small>' : '—', 'Consumo medio reale'+(consumoNote?' ('+consumoNote+')':''), 'var(--amber)'),
     rsCell(costoKmCarb!==null ? fmt2(costoKmCarb)+' <small>€/km</small>' : '—', 'Carburante al km', 'var(--green)'),
-    rsCell(kmP!==null && kmP>0 && tot>0 ? fmt2(tot/kmP)+' <small>€/km</small>' : '—', 'Costo totale al km (stimato)', 'var(--cyan)'),
+    rsCell(gf.costoKm>0 ? fmt2(gf.costoKm)+' <small>€/km</small>' : '—', 'Costo totale al km (stimato)', 'var(--cyan)'),
     rsCell(kmP!==null ? numIt(Math.round(kmP))+' <small>km</small>' : '—', 'Km percorsi nel periodo'),
     rsCell(euro(spesaCarb), 'Spesa carburante'),
     rsCell(litri>0 ? fmt2(spesaCarb/litri)+' <small>€/L</small>' : '—', 'Prezzo medio ('+fmt1(litri)+' L)')
   ];
   return '<div class="rsgrid">'+cells.join('')+'</div>'+
-    '<div class="hint" style="margin:8px 2px 0">Il costo totale al km somma carburante, pedaggi e manutenzione e usa i km stimati dalle letture del contachilometri.</div>';
+    '<div class="hint" style="margin:8px 2px 0">Il costo totale al km somma carburante, pedaggi e costi gestione (quelli ripartiti pesano per la quota del periodo) e usa i km stimati dalle letture del contachilometri.</div>';
 }
 function chartTrend(range){
   const rd = sortedOdo();
@@ -3712,7 +3957,7 @@ function renderCharts(){
 const TFP_PRESETS = [['oggi','Oggi'],['ieri','Ieri'],['7g','Ultima settimana'],['1m','Ultimo mese'],['2m','Ultimi due mesi'],['3m','Ultimi tre mesi'],['6m','Ultimi sei mesi'],['12m','Ultimo anno']];
 const TFP_GROUPS = [['m','Scegli mese'],['y','Scegli anno'],['c','Custom']];
 const MESI_LUNGHI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
-const tfpSel = {dash:'1m', tripsall:'1m', fuel:'1m', fuelall:'12m', stats:'3m'};
+const tfpSel = {dash:'1m', tripsall:'1m', fuel:'1m', fuelall:'12m', stats:'3m', costs:'12m'};
 let tfpScope = null, tfpYearView = null;
 
 function rangeForSel(sel){
@@ -4014,8 +4259,8 @@ function buildCsv(cols, rows){
 const CSV_DEFS = {
   trips:{file:'viaggi', cols:[['Data',r=>fmtDateDisp(r.date)],['Percorso',r=>r.route],['Direzione',r=>r.dir],['Km',r=>r.km],['Pedaggio €',r=>r.pedaggio],['Consumo l/100km',r=>r.consumo],['Velocità media km/h',r=>r.velocita],['Durata min',r=>r.durata],['Temperatura °C',r=>r.temp],['Meteo',r=>r.meteo],['Costo carburante €',r=>r.fuelCost],['Costo totale €',r=>r.totalCost],['Note',r=>r.note]]},
   fuels:{file:'rifornimenti', cols:[['Data',r=>fmtDateDisp(r.date)],['Km',r=>r.km],['Litri',r=>r.litri],['Prezzo €/L',r=>r.prezzo],['Spesa €',r=>r.spesa],['Pieno',r=>!!r.pieno],['Km dall\'ultimo rifornimento',r=>r.kmParziali||''],['Consumo di bordo l/100km',r=>r.consumoBordo||'']]},
-  maintCosts:{file:'manutenzione', cols:[['Data',r=>fmtDateDisp(r.date)],['Intervento',r=>r.desc],['Km',r=>r.km],['Importo €',r=>r.importo]]},
-  maintSched:{file:'scadenze', cols:[['Descrizione',r=>r.desc],['Tipo',r=>r.tipo],['Data prevista',r=>fmtDateDisp(r.date)],['Km previsti',r=>r.km],['Ripetizione (mesi)',r=>r.ripeti]]},
+  maintCosts:{file:'costi-gestione', cols:[['Data',r=>fmtDateDisp(r.date)],['Categoria',r=>catOf(r.cat).n],['Descrizione',r=>r.desc],['Km',r=>r.km],['Importo €',r=>r.importo],['Ripartito (mesi)',r=>r.mesi||'']]},
+  maintSched:{file:'promemoria', cols:[['Descrizione',r=>r.desc],['Categoria',r=>catOf(schedCat(r)).n],['Importo previsto €',r=>r.importo||''],['Data prevista',r=>fmtDateDisp(r.date)],['Km previsti',r=>r.km],['Ripetizione (mesi)',r=>r.ripeti]]},
   kmReadings:{file:'letture-km', cols:[['Data',r=>fmtDateDisp(r.date)],['Km',r=>r.km]]}
 };
 async function exportCsv(kind){
@@ -4063,17 +4308,9 @@ function nextDue(iso, months){
   }while(out <= today && guard < 200);
   return out;
 }
-const SCHED_TIPI = {assicurazione:['Assicurazione',12], bollo:['Bollo auto',12], revisione:['Revisione',24], tagliando:['Tagliando',12]};
-function onSchedTipo(v){
-  const t = SCHED_TIPI[v];
-  if(!t) return;
-  const d = document.getElementById('ms-desc');
-  if(!d.value.trim()) d.value = t[0];
-  document.getElementById('ms-ripeti').value = String(t[1]);
-}
 
 /* ---------- validazione backup ---------- */
-const IMPORT_LABELS = {trips:'viaggi', fuels:'rifornimenti', kmReadings:'letture km', maintCosts:'costi manutenzione', maintSched:'scadenze', routes:'percorsi', notes:'note', regen:'rigenerazioni'};
+const IMPORT_LABELS = {trips:'viaggi', fuels:'rifornimenti', kmReadings:'letture km', maintCosts:'costi gestione', maintSched:'promemoria', routes:'percorsi', notes:'note', regen:'rigenerazioni'};
 function _num(v){ const n = Number(v); return Number.isFinite(n) ? n : 0; }
 function _isDate(v){ return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v); }
 function validateBackup(parsed){
@@ -4107,8 +4344,8 @@ function validateBackup(parsed){
   if(clean.kmReadings.some(k=>k.km <= 0)) return {error:'ci sono letture km non valide'};
   clean.regen.forEach(k=>{ k.km = _num(k.km); if(!k.dateDisp) k.dateDisp = fmtDateDisp(k.date); });
   if(clean.regen.some(k=>k.km <= 0)) return {error:'ci sono rigenerazioni con km non validi'};
-  clean.maintCosts.forEach(c=>{ c.importo = _num(c.importo); c.km = _num(c.km); if(!c.dateDisp) c.dateDisp = fmtDateDisp(c.date); });
-  clean.maintSched.forEach(c=>{ c.km = _num(c.km); c.ripeti = _num(c.ripeti); c.tipo = c.tipo ? String(c.tipo) : ''; if(!c.dateDisp) c.dateDisp = fmtDateDisp(c.date); });
+  clean.maintCosts.forEach(c=>{ c.importo = _num(c.importo); c.km = _num(c.km); c.cat = COST_CATS.some(x=>x.k === c.cat) ? c.cat : ''; c.mesi = _num(c.mesi) >= 2 ? Math.min(120, Math.round(_num(c.mesi))) : 0; if(!c.dateDisp) c.dateDisp = fmtDateDisp(c.date); });
+  clean.maintSched.forEach(c=>{ c.km = _num(c.km); c.ripeti = _num(c.ripeti); c.tipo = c.tipo ? String(c.tipo) : ''; c.cat = COST_CATS.some(x=>x.k === c.cat) ? c.cat : ''; c.importo = _num(c.importo) > 0 ? _num(c.importo) : 0; if(!c.dateDisp) c.dateDisp = fmtDateDisp(c.date); });
   const total = STORES.reduce((n,k)=>n+clean[k].length,0);
   if(total === 0) return {error:'il backup non contiene nessun dato (non lo importo per non cancellare i tuoi)'};
   return {clean, total};
@@ -4133,7 +4370,7 @@ function replaceAllData(clean){
   });
 }
 function resetAllData(){
-  showConfirm('Cancellare TUTTI i dati (viaggi, rifornimenti, letture, rigenerazioni, manutenzione, percorsi, note)? Il profilo di auto e guidatore resta. L\'operazione non è reversibile: se non hai un backup recente, annulla e salvalo prima.', async function(){
+  showConfirm('Cancellare TUTTI i dati (viaggi, rifornimenti, letture, rigenerazioni, costi gestione, percorsi, note)? Il profilo di auto e guidatore resta. L\'operazione non è reversibile: se non hai un backup recente, annulla e salvalo prima.', async function(){
     try{
       for(const store of STORES){
         await new Promise((resolve,reject)=>{
@@ -4245,7 +4482,7 @@ function setMaintWarn(kind, v){
   if(kind==='days') state.settings.maintWarnDays = n; else state.settings.maintWarnKm = n;
   saveSettings();
   renderManut();
-  showToast('Preavviso scadenze: '+(kind==='days' ? n+' giorni' : numIt(n)+' km'));
+  showToast('Preavviso promemoria: '+(kind==='days' ? n+' giorni' : numIt(n)+' km'));
 }
 function syncMaintSettingsUI(){
   const st = state.settings; if(!st) return;
@@ -4287,7 +4524,7 @@ function goBackup(){
 function buildBackupPayload(){
   return {
     app: 'Drive Telemetry Master',
-    version: '2.27',
+    version: '2.29',
     exportedAt: new Date().toISOString(),
     settings: {
       backupIntervalDays: state.settings.backupIntervalDays,
